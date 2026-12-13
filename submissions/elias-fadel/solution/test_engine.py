@@ -2,6 +2,7 @@
 import pytest
 
 from engine import ARTICLES, decide, review
+from intent import classify
 
 
 REPORT = "Não consigo enviar meu currículo. Já limpei o cache e tentei em janela anônima."
@@ -25,7 +26,10 @@ def test_cache_deletion_report_vs_instruction():
 def test_scenarios(first, scenario, action, article):
     result = decide([first], scenario)
     assert set(result) == {"action", "reply", "reason", "next_step", "topic", "risk",
-                           "facts", "checks", "article", "draft"}
+                           "facts", "checks", "article", "draft", "intent", "candidate",
+                           "similarity", "rationale"}
+    assert (result["candidate"], result["similarity"]) == classify(first)
+    assert result["intent"] == "upload" and result["rationale"]
     assert result["action"] == action and result["article"] == article
     assert len(result["checks"]) == 1
     if article:
@@ -179,3 +183,84 @@ def test_denied_attempt_does_not_prevent_guidance():
         result = decide([UPLOAD + " " + denied], scenario)
         assert result["action"] == "guide"
         assert review(result["reply"], result["facts"]) == []
+
+
+@pytest.mark.parametrize("request_text,intent", [
+    ("Pode me encaminhar para a equipe?", "person"),
+    ("Quero falar com o pessoal do suporte.", "person"),
+    ("Não quero mais conversar com o robô.", "person"),
+    ("O site apagou meu currículo.", "loss"),
+    ("Sumiram todos os meus anexos.", "loss"),
+    ("Perdi o histórico.", "loss"),
+    ("Quero a devolução do valor da compra.", "billing"),
+    ("O sistema me cobrou duas vezes.", "billing"),
+    ("Prefiro um atendente porque pedi o estorno.", "billing"),
+    ("Quero reembolso e meus documentos sumiram.", "loss"),
+])
+def test_mixed_requests_override_upload_even_without_model(request_text, intent):
+    for messages in [[UPLOAD + " " + request_text], [UPLOAD, request_text]]:
+        for enabled in [True, False]:
+            result = decide(messages, "large", use_classifier=enabled)
+            assert result["action"] == "transfer" and result["intent"] == intent
+            assert result["risk"] == (intent in {"billing", "loss"})
+            assert len(result["checks"]) == len(messages) - 1
+            assert f"Mensagem {len(messages)}." in result["rationale"]
+
+
+@pytest.mark.parametrize("message", [
+    "Não quero falar com uma pessoa.", "Não quero cancelar a assinatura.",
+    "Não houve perda de dados.", "Não fiz uma cópia menor.", "O comprovante é de pagamento.",
+])
+def test_denied_or_unrelated_signals_are_not_requests(message):
+    result = decide([UPLOAD + " " + message], "large")
+    assert result["intent"] == "upload" and result["action"] == "guide" and not result["risk"]
+
+
+@pytest.mark.parametrize("message", ["O botão de anexar sumiu.", "Desapareceu a opção de enviar."])
+def test_missing_button_is_not_data_loss(message):
+    result = decide([UPLOAD + " " + message], "large")
+    assert not result["risk"] and result["intent"] == "upload"
+    assert result["action"] == "transfer" and result["article"] is None
+
+
+@pytest.mark.parametrize("size", ["800 KB", "meio mega", "2MB", "4,5 megas", "três megabytes", "menos de 5 MB"])
+def test_size_used_by_automation_and_human_review(size):
+    result = decide([UPLOAD + f" Ainda falha com {size}."], "large")
+    assert result["action"] == "transfer"
+    assert review("Envie uma cópia com menos de 5 MB.", result["facts"])
+    assert not review("Envie o código de erro.", result["facts"])
+
+
+def test_latest_evidence_only_replaces_its_own_step():
+    messages = [REPORT, "Falha com 2 MB.", "Na verdade, o cache ainda não foi limpo."]
+    facts = decide(messages, "large")["facts"]
+    assert not review("Limpe o cache.", facts)
+    assert review("Tente em janela anônima.", facts)
+    assert review("Envie uma cópia com menos de 5 MB.", facts)
+    corrected = decide(messages + ["Corrigindo, o anexo tem 8 MB."], "large")
+    assert not review("Reduza o tamanho.", corrected["facts"])
+
+
+def test_disable_classifier_really_bypasses_it(monkeypatch):
+    assert decide(["O PDF não carrega."], "normal")["action"] == "ask"
+    monkeypatch.setattr("engine.classify", lambda _: pytest.fail("Classificador chamado"))
+    result = decide(["O PDF não carrega."], "normal", use_classifier=False)
+    assert result["action"] == "transfer" and result["candidate"] == "other"
+    assert result["similarity"] == 0.0 and "desativado" in result["rationale"]
+
+
+@pytest.mark.parametrize("message", ["Preciso corrigir meu currículo.", "O portal exige um recibo de pagamento."])
+def test_document_mention_is_not_an_upload_request(message):
+    result = decide([message], "large")
+    assert result["action"] == "transfer" and result["intent"] == "other"
+    assert not result["checks"] and not result["risk"]
+
+
+@pytest.mark.parametrize("candidate", ["loss", "billing"])
+def test_unconfirmed_risk_stops_automation_without_claiming_loss(monkeypatch, candidate):
+    monkeypatch.setattr("engine.classify", lambda _: (candidate, 0.49))
+    result = decide([UPLOAD], "large")
+    assert result["candidate"] == candidate and result["intent"] == "other"
+    assert result["action"] == "transfer" and not result["risk"] and not result["checks"]
+    denied = "Não perdi dados." if candidate == "loss" else "Não quero reembolso."
+    assert decide([UPLOAD + " " + denied], "large")["action"] == "guide"

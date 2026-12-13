@@ -1,5 +1,6 @@
 """Recuperação local por similaridade com exemplos editoriais, sem chamadas externas."""
 from functools import lru_cache
+import re
 
 from sklearn.feature_extraction.text import TfidfVectorizer
 
@@ -50,3 +51,27 @@ def classify(text: str) -> tuple[str, float]:
     i = int(scores.argmax())
     similarity = round(float(scores[i]), 4)
     return (labels[i] if similarity >= 0.32 else "other", similarity)
+
+
+def reconcile(candidate, signals, denied, text):
+    """A semelhança da abertura é uma pista. O pedido e os riscos explícitos têm precedência."""
+    for code, reason in [
+        ("loss", "O relato de perda de dados exige revisão prioritária."),
+        ("billing", "O pedido financeiro exige revisão humana."),
+        ("person", "O cliente pediu atendimento humano."),
+    ]:
+        if code in signals:
+            return code, reason
+    if candidate in denied:
+        return ("upload" if "upload" in signals else "other"), "O cliente negou a hipótese do modelo."
+    if candidate == "person":
+        return "person", "A semelhança sugere um pedido de atendimento humano."
+    if candidate in {"loss", "billing"}:
+        return "other", "Possível risco sem confirmação no texto. Solicitar revisão humana."
+    if "upload" in signals:
+        return "upload", "Há evidência de envio e nenhum pedido prioritário confirmado."
+    if candidate == "upload":
+        if re.search(r"\b(?:envi|anex|subir|mandar|carreg|recus|aceit|rejeit|upload|attach|submit)", text):
+            return "upload", "A semelhança com casos de envio tem apoio no texto."
+        return "other", "A semelhança com casos de envio não basta para confirmar o pedido."
+    return "other", "Não há evidência suficiente para orientar o envio."
