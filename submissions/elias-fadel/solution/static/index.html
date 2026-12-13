@@ -10,7 +10,7 @@
 <header><div class="shell bar">
   <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 24 5 30V15a10 10 0 0 1 10-10h9m2 7 5-6v15a10 10 0 0 1-10 10h-9M11 18h14"/></svg>Continua</div>
   <nav aria-label="Áreas"><a href="#atendimento">Atendimento</a><a href="#laboratorio">Laboratório</a><a href="#diagnostico">Diagnóstico</a></nav>
-  <small class="local"><i></i>Execução local</small>
+  <a class="local" href="/ensaio.html">Ensaio de revisão ↗</a>
 </div></header>
 <main class="shell">
   <div role="alert" id="error" hidden></div>
@@ -22,7 +22,7 @@
         <button id="clear">+ Novo atendimento</button>
       </div>
     </div>
-    <div class="setup">
+    <div class="setup" id="simulator">
       <label for="scenario">Portal simulado</label>
       <select id="scenario">
         <option value="normal">Sem registro do envio</option><option value="large">Recusado · 8 MB</option>
@@ -30,7 +30,9 @@
         <option value="offline">Consulta indisponível</option>
       </select>
       <span id="scenarioNote">Troque a condição para repetir o primeiro contato.</span>
+      <button id="tour" class="quiet">Comparar cenários</button>
     </div>
+    <section id="contrast" hidden aria-label="A mesma abertura sob condições diferentes"></section>
     <div class="columns">
       <section class="panel chat" aria-label="Visão do cliente">
         <div class="subhead"><h2>Conversa</h2><span id="record"></span></div>
@@ -41,7 +43,8 @@
             <textarea id="text" maxlength="12000" placeholder="Escreva como cliente…" rows="2"></textarea>
             <button aria-label="Enviar mensagem" title="Enviar mensagem" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
           </form>
-          <small id="helper">Use dados fictícios. Enter envia a mensagem.</small>
+          <div class="row"><small id="helper">Use dados fictícios. Enter envia a mensagem.</small>
+            <button class="talk" id="person">Falar com uma pessoa</button></div>
         </div>
       </section>
       <section class="panel desk" aria-label="Visão do atendente">
@@ -59,12 +62,18 @@
     <details class="panel library"><summary>Base de conhecimento · procedimentos simulados</summary><div id="articles"></div></details>
   </section>
   <section id="laboratorio" hidden>
-    <div class="lead"><div><p class="label">Avaliação de decisões</p><h1>O que muda a conduta?</h1></div><button id="run">Executar de novo</button></div>
+    <div class="lead"><div><p class="label">Avaliação de decisões</p><h1>O que muda a conduta?</h1></div>
+      <div class="buttons"><a class="link" href="/ensaio.html">Medir meu tempo ↗</a><button id="run">Executar de novo</button></div></div>
+    <div class="buttons filters"><button class="quiet" aria-pressed="true" id="blind">Lote reservado · 36</button>
+      <button class="quiet" aria-pressed="false" id="paired">Pares de desenvolvimento · 14</button></div>
+    <div id="benchmark"></div>
+    <div id="oldLab" hidden>
     <p class="intro">14 casos simulados em 7 pares. O mesmo motor recebe a última fala, depois o histórico e, por fim, o histórico com a consulta ao portal. Cada coluna conta ações iguais às esperadas.</p>
     <div id="scores" aria-live="polite" class="metrics"></div>
     <div class="buttons filters"><button class="quiet" id="diff" aria-pressed="false">Só divergências</button><small id="timing"></small></div>
     <div id="cases" class="panel"></div>
     <p class="note">Referência proposta por um agente de IA antes da leitura do código. Houve ajustes após a primeira execução. Teste de regressão, sem validação humana, estimativa de produtividade ou garantia de generalização.</p>
+    </div>
     <article class="panel calculator">
       <p class="label">Transferência · trechos das bases</p>
       <h2>O rascunho repete uma tentativa?</h2>
@@ -74,6 +83,9 @@
   </section>
   <section id="diagnostico" hidden>
     <div class="lead"><div><p class="label">D1 · Atendimento ao cliente</p><h1>Onde investigar primeiro?</h1></div></div>
+    <div class="panel memo"><div><p class="label">Recomendação à diretoria</p><h2>Começar pelo revisor, com decisão humana</h2>
+    <p>Auditar tarefas repetidas em um canal escrito. Medir minutos ativos e recontatos por problema antes de ampliar a automação.</p></div>
+    <a class="link" href="/ensaio.html">Experimentar a revisão ↗</a></div>
     <div id="data"></div>
     <section class="panel calculator">
       <p class="label">Cenário ilustrativo · 2.500 chamados por mês</p>
@@ -85,6 +97,7 @@
         <label>Minutos por correção<input id="cost" type="number" min="0" max="120" value="10"></label>
       </div>
       <output id="impact" aria-live="polite"></output>
+      <p id="balance"></p>
       <p>Os minutos poupados já descontam a revisão de rotina. Um piloto com sessões de trabalho e recontatos pelo mesmo motivo deve medir o ganho real.</p>
     </section>
   </section>

@@ -3,6 +3,7 @@ import json
 from pathlib import Path
 from time import perf_counter
 from engine import decide, review
+import study
 
 CASES = Path(__file__).with_name("acceptance.json")
 
@@ -38,7 +39,13 @@ def handoff():
         for ref, excerpt, expected in rows:
             facts = decide([excerpt], "normal")["facts"]
             warning = bool(review("Limpe o cache.", facts))
-            result.append(dict(source=source, ref=ref, excerpt=excerpt, expected=expected, warning=warning))
+            sample = study.sample(source, ref)
+            filtered = None
+            if sample:
+                current = decide([sample["text"]], "normal")
+                filtered = bool(review("Limpe o cache.", current["facts"]))
+            result.append(dict(source=source, ref=ref, excerpt=excerpt, expected=expected, warning=warning,
+                               filtered=filtered, text=sample["text"] if sample else None))
     return result
 
 
@@ -66,4 +73,4 @@ if __name__ == "__main__":
         print(r["id"], "esperada", r["expect"], "obtida", r["actual"], r["reason"])
     print(out["counts"], "de", len(out["rows"]))
     for r in out["handoff"]:
-        print(r["source"], r["ref"], "referência", r["expected"], "alerta", r["warning"])
+        print(r["source"], r["ref"], "referência", r["expected"], "trecho", r["warning"], "filtrado", r["filtered"])

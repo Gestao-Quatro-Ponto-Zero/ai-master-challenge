@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Continua · Ensaio de revisão</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main.shell{max-width:720px}article{padding:clamp(16px,4vw,30px)}progress{width:100%;accent-color:var(--green)}
+article p{margin:12px 0}#answer{margin-top:22px}#advice,.prompt{border-radius:10px;padding:15px;background:var(--mist)}
+.prompt{background:var(--paper)}#result .split{margin-top:16px}#result strong{display:block;font-size:24px}
+#answer button{flex:1;min-width:145px}a{color:var(--green)}#history{padding-left:18px}#history li{padding:4px}
+</style>
+<script src="ensaio.js" type="module"></script></head>
+<body>
+<header><div class="shell bar"><div class="brand">Continua</div><a href="/#laboratorio">Voltar ao laboratório</a></div></header>
+<main class="shell">
+<div class="lead"><div><p class="label">Ensaio de produtividade</p><h1>O cliente já fez isso?</h1></div></div>
+<div id="error" role="alert" hidden></div>
+<article class="panel" id="info">
+<h2>12 conversas curtas · cerca de 2 minutos</h2>
+<p>Você vai revisar pedidos do suporte. Em cada caso indique se o rascunho pede uma ação que o cliente já realizou. Se a pessoa corrigiu o relato, vale a versão mais recente.</p>
+<p>Responda “Sim” se houver evidência da tentativa. Escolha “Não” se o histórico não indicar que ela já foi feita. A utilidade técnica da instrução não está em julgamento.</p>
+<p>Metade dos casos inclui o parecer do assistente. Ele pode errar. O cronômetro começa quando cada caso aparece e para quando você responde.</p>
+<p class="detail">A rodada fica no computador, sem nome, com escolhas, tempos e indicação de troca de aba. Não há publicação automática. Recarregar encerra a tentativa.</p>
+<button id="go">Iniciar ensaio</button>
+</article>
+<article class="panel" id="task" hidden>
+<div class="row"><h2 id="counter" aria-live="polite"></h2><span id="mode" class="tag"></span></div>
+<progress id="progress" max="12" value="0"></progress>
+<p class="label">Relato do cliente</p><ol id="history"></ol>
+<div class="prompt"><div class="label">Rascunho do suporte</div><strong id="draft"></strong></div>
+<p id="advice"></p>
+<h2>O rascunho repete uma tarefa?</h2>
+<div class="buttons" id="answer"><button id="yes" class="quiet">Sim, já fez</button><button id="no" class="quiet">Não há evidência</button></div>
+</article>
+<article class="panel" id="result" hidden>
+<h2>Resultado desta rodada</h2><div class="split" id="numbers"></div>
+<p id="diff"></p><p id="order"></p>
+<p class="detail">Neste conjunto sintético, os alertas coincidem com o gabarito. A prática no primeiro bloco pode ajudar no segundo. O ensaio mede uma condição favorável e não estima economia por chamado.</p>
+<button id="export">Baixar resultado anônimo</button>
+</article>
+</main></body></html>

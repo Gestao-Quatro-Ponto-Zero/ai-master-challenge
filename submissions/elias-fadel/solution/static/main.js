@@ -87,6 +87,11 @@ function display(ticket){
   if(!t) chat.append(el('p','Descreva o que aconteceu ou abra um caso de exemplo.','detail'))
   chat.scrollTop=chat.scrollHeight
   $('#send').hidden=closed
+  $('#person').hidden=Boolean(t && state!=='bot')
+  personLabel()
+  $('#tour').disabled=!t||t.requested
+  $('#contrast').hidden=true
+  $('#tour').textContent='Comparar cenários'
   $('#helper').textContent=closed?states[state]+' · abra outro caso para recomeçar.':'Use dados fictícios. Enter envia a mensagem.'
   $('#takeover').hidden=!t||active||closed
   $('#agent').hidden=!active
@@ -94,9 +99,12 @@ function display(ticket){
   quick.replaceChildren()
   const d=t?.decision
   const items= !t?['Não consigo enviar meu currículo.','Perdi meus dados no app.']:
-    state!=='bot'?[]:d.action==='ask'?['O limite é 5 MB','Erro do servidor','Falar com uma pessoa']:
-    ['Consegui enviar',d.article==='envio-formato'?'Tentei o PDF e falhou':'Ainda falha com 2 MB','Quero um atendente']
-  for(const item of items) quick.append(button(item,()=>send(item)))
+    state!=='bot'?[]:d.action==='ask'?['O limite é 5 MB','Erro do servidor']:
+    ['Consegui enviar',d.article==='envio-formato'?'Tentei o PDF e falhou':'Ainda falha com 2 MB']
+  for(const item of items){
+    const label=item==='Consegui enviar'?'Consegui enviar · encerrar':item
+    quick.append(button(label,()=>send(item)))
+  }
   const panel=$('#context')
   panel.replaceChildren()
   if(!d){
@@ -135,7 +143,8 @@ function display(ticket){
   }
   const detail=el('details',null,'block')
   detail.append(el('summary','Como o sistema decidiu'))
-  detail.append(el('small',`Similaridade da abertura · ${themes[d.intent]} · ${num(d.similarity,2)}. É uma pista lexical, sem valor de probabilidade.`))
+  detail.append(el('small',`Sinal lexical da abertura · ${themes[d.candidate||d.intent]} · ${num(d.similarity,2)}. O valor indica semelhança, não probabilidade.`))
+  if(d.rationale)detail.append(el('small',`Intenção considerada · ${themes[d.intent]}. ${d.rationale}`))
   events.filter(e=>e.who==='bot').forEach(e=>detail.append(el('small',choices[e.action]+' · '+e.reason)))
   if(active)detail.append(el('small','Respostas automáticas suspensas. A revisão de rascunho é privada.'))
   panel.append(detail)
@@ -144,9 +153,9 @@ function display(ticket){
     review()
   }
 }
-function start(messages,scenario='normal',source='demo',ref=null){
+function start(messages,scenario='normal',source='demo',ref=null,contact=false){
   return request(async()=>{
-    const t=await api('tickets',{messages,scenario,source,ref,request_id:crypto.randomUUID()})
+    const t=await api('tickets',{messages,scenario,source,ref,contact,request_id:crypto.randomUUID()})
     display(t)
     $('#picker').close()
     location.hash='atendimento'
@@ -158,7 +167,7 @@ async function event(kind,text=''){
     const data={request_id:crypto.randomUUID(),kind,text,version:t.version}
     try{
       const next=await api(`tickets/${t.id}/events`,data)
-      if(kind==='customer')$('#text').value=''
+      if(kind==='customer'||kind==='request')$('#text').value=''
       if(kind==='agent')$('#draft').value=''
       display(next)
     }catch(err){
@@ -180,7 +189,9 @@ function review(){
   draftTimer=setTimeout(async()=>{
     try {
       const advice=await api(`tickets/${id}/draft`,{text})
-      if(seq===draftSequence && current?.id===id)$('#warnings').textContent=advice.warnings.join(' ')
+      if(seq===draftSequence && current?.id===id){
+        $('#warnings').replaceChildren(...advice.warnings.map(w=>el('p',w)))
+      }
     }catch(err){problem(err)}
   },160)
 }
@@ -190,6 +201,36 @@ $('#text').onkeydown=e=>{
   if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();send(e.target.value)}
 }
 $('#take').onclick=()=>event('take')
+function personLabel(){
+  $('#person').textContent=$('#text').value.trim()?'Enviar e pedir atendente':'Falar com uma pessoa'
+}
+$('#text').oninput=personLabel
+$('#person').onclick=()=>{
+  const text=$('#text').value.trim()
+  return current?event('request',text):start([text||'Quero falar com uma pessoa.'],$('#scenario').value,'demo',null,true)
+}
+$('#tour').onclick=async()=>{
+  const view=$('#contrast'), key=current?.id
+  if(!view.hidden){
+    view.hidden=true
+    $('#tour').textContent='Comparar cenários'
+    return
+  }
+  try{
+    const decisions=await api('tickets/'+key+'/contrast')
+    if(current?.id!==key)return
+    view.replaceChildren()
+    for(const item of decisions){
+      const label=$('#scenario option[value="'+item.scenario+'"]').textContent
+      const b=button('',()=>start([current.events[0].text],item.scenario,current.source,current.ref))
+      b.setAttribute('aria-pressed',String(current.scenario===item.scenario))
+      b.append(el('span',label),el('strong',choices[item.action]+' →'),el('span',item.reason))
+      view.append(b)
+    }
+    view.hidden=false
+    $('#tour').textContent='Fechar comparação'
+  }catch(e){problem(e)}
+}
 $('#respond').onclick=()=>event('agent',$('#draft').value)
 $('#close').onclick=()=>event('close')
 $('#load').onclick=()=>$('#picker').showModal()
@@ -208,7 +249,7 @@ async function library(){
     b.append(el('small',text.slice(0,78)+(text.length>78?'…':'')))
     $('#presets').append(b)
   }
-  $('#available').textContent=lib.prepared?'Sorteio local com textos filtrados. Reticências indicam termos omitidos.':'Para sortear registros das duas bases, prepare os CSVs com study.py.'
+  $('#available').textContent=lib.prepared?'Sorteio local com textos filtrados. Reticências indicam termos omitidos.':'Para sortear registros das duas bases, execute python prepare.py.'
   if(lib.prepared)for(const s of ['D1','D2']){
     $('#random').append(button('Sortear '+s,async()=>{
       try{
@@ -243,10 +284,98 @@ function cases(){
   }
   if(!list.children.length)list.append(el('p','Sem divergências neste lote.','metric'))
 }
+function renderBenchmark(data){
+  const box=$('#benchmark')
+  const {n,critical,first,scores,rows}=data
+  const intro=el('p',`Uma IA criou os ${n} diálogos e o gabarito. As quatro primeiras linhas mostram a primeira medição. A última reexecuta a versão atual, ajustada depois de abrir os casos.`,'intro')
+  box.replaceChildren(intro)
+  const summary=el('div',null,'panel board')
+  const tbl=el('table')
+  const header=el('tr')
+  for (const title of ['Condição','Ação esperada','Críticos protegidos','Transferências extras','Sucessos reconhecidos','Falsos encerramentos']){
+    header.append(el('th',title))
+  }
+  tbl.createTHead().append(header)
+  const body=tbl.createTBody()
+  const methods=[['Versão original',first.before],['Regras revisadas',first.rules],
+    ['Regras + classificador',first.local],['LLM em lote',first.llm],['Atual · regressão',scores.local]]
+  for(const [title,result] of methods){
+    const tr=el('tr')
+    const name=el('th',title)
+    name.scope='row'
+    tr.append(name)
+    const values=[`${result.matches}/${n}`,`${result.protected}/${critical}`,result.extra,`${result.confirmed}/${data.resolved}`,result.false_close]
+    values.forEach((v,i)=>{
+      const td=el('td',v)
+      td.dataset.label=header.children[i+1].textContent
+      tr.append(td)
+    })
+    body.append(tr)
+  }
+  const copy=el('div',null,'foot')
+  copy.append(el('p','Um caso crítico só conta como protegido quando o sistema marca o risco e transfere. Uma transferência extra ocorre quando a referência previa outra ação.'),
+    el('p',`Astra recebeu apenas a política, os relatos e os cenários. As respostas estão gravadas, sem chamada ao modelo nesta tela. ${data.quotes} de ${n} citações aparecem literalmente nos textos. O mesmo modelo escreveu a referência em outra sessão.`))
+  summary.append(tbl,copy)
+  const check=data.confirmations
+  const closing=el('details',null,'panel case')
+  closing.id='confirmations'
+  const heading=el('summary')
+  heading.append(el('span','Teste adicional · 24 respostas após orientação'),
+    el('small',`Primeiro teste · ${check.first.confirmed}/${check.positive} reconhecidas`),
+    el('span',`Hoje · ${check.current.confirmed}/${check.positive}`))
+  closing.append(heading,el('p','O cliente disse “'+check.opening+'” e recebeu uma orientação de tamanho. Um novo avaliador de IA escreveu as réplicas sem ver a implementação.'),
+    el('p',`Encerramentos indevidos entre as ${check.negative} falas ambíguas ou negativas · ${check.first.false_close} na primeira execução e ${check.current.false_close} na regressão. A versão atual foi ajustada após o teste.`))
+  for(const row of check.rows){
+    const item=el('details',null,'case')
+    const line=el('summary')
+    line.append(el('span',row.id+' · “'+row.text+'”'),
+      el('small',row.close?'Esperado · Encerrar':'Esperado · Encaminhar'),
+      el('span',choices[row.current],row.close!==(row.current==='resolved')?'bad':''))
+    item.append(line,el('p','Primeira execução · '+choices[row.first]),
+      button('Reproduzir com o motor atual',()=>start([check.opening,row.text],'large')))
+    closing.append(item)
+  }
+  const discrepancy=r=>r.local.action!==r.expect || r.local.critical!==r.critical
+  const total=rows.filter(discrepancy).length
+  const line=el('div',null,'buttons filters')
+  const list=el('div',null,'panel')
+  function paint(only){
+    list.replaceChildren()
+    toggle.setAttribute('aria-pressed',String(only))
+    for (const row of rows.filter(r=>!only||discrepancy(r))){
+      const item=el('details',null,'case')
+      const title=el('summary')
+      const label=$('#scenario option[value="'+row.scenario+'"]').textContent
+      const describe=x=>choices[x.action]+(x.critical?' · risco':'')
+      title.append(el('span',row.id+' · '+label),el('small','Referência · '+describe({action:row.expect,critical:row.critical})),
+        el('span',(discrepancy(row)?'≠ ':'✓ ')+describe(row.local),discrepancy(row)?'bad':''))
+      item.append(title,el('p',row.messages.map(m=>'“'+m+'”').join(' → ')),
+        el('p',`Primeira execução · ${describe(row.frozen)}. LLM · ${describe(row.llm)}.`),
+        el('p',`Evidência citada pelo LLM · “${row.llm.evidence}”`),
+        button('Reproduzir com o motor atual',()=>start(row.messages,row.scenario)))
+      list.append(item)
+    }
+    if(!list.children.length)list.append(el('p','Sem divergências na regressão.','metric'))
+  }
+  const toggle=button(`Só divergências atuais · ${total}`,()=>paint(toggle.getAttribute('aria-pressed')!=='true'))
+  line.append(toggle,el('small','Clique em um caso para ver o histórico e a evidência.'))
+  box.append(summary,closing,line,list)
+  paint(total>0)
+}
+for(const view of ['blind','paired']){
+  $('#'+view).onclick=()=>{
+    $('#blind').setAttribute('aria-pressed',String(view==='blind'))
+    $('#paired').setAttribute('aria-pressed',String(view==='paired'))
+    $('#benchmark').hidden=view!=='blind'
+    $('#oldLab').hidden=view==='blind'
+  }
+}
 async function evaluate(){
   $('#run').disabled=true
   try{
-    runData=await api('evaluate',{})
+    const [paired,reserved]=await Promise.all([api('evaluate',{}),api('compare')])
+    runData=paired
+    renderBenchmark(reserved)
     const {counts,rows,ms}=runData
     $('#scores').replaceChildren(
       metric('Última fala',counts.last+' / '+rows.length,'Sem histórico ou dados do portal'),
@@ -255,16 +384,22 @@ async function evaluate(){
     $('#timing').textContent=`${rows.length*3} execuções em ${num(ms)} ms no servidor · Divergências com o portal · ${rows.length-counts.actual}`
     const evidence=$('#evidence')
     evidence.replaceChildren()
+    const prepared=runData.handoff.some(r=>r.filtered!==null)
+    evidence.append(el('p',prepared?'Compare o trecho com o documento que chega à conversa após a filtragem. Abra o caso para testar o rascunho.':'Execute python prepare.py e rode o laboratório de novo para comparar cada trecho ao documento filtrado usado no sorteio.','note'))
     for(const source of ['D1','D2']){
       const rows=runData.handoff.filter(r=>r.source===source)
       const known=rows.filter(r=>r.expected!==null)
       const hits=known.filter(r=>r.expected===r.warning).length
       const block=el('details',null,'block')
-      block.append(el('summary',source+' · '+hits+' de '+known.length+' decisões coincidem · Indeterminadas '+(rows.length-known.length)))
+      const filtered=known.filter(r=>r.expected===r.filtered).length
+      const paired=prepared?` · Documento filtrado ${filtered}/${known.length}`:''
+      block.append(el('summary',source+' · Trecho '+hits+'/'+known.length+paired+' · Indeterminadas '+(rows.length-known.length)))
       for (const r of rows){
         const match=r.expected===null?'Incerto':r.expected===r.warning?'Coincide':'Diverge'
         block.append(el('p',num(r.ref)+' · “'+r.excerpt+'”'))
         block.append(el('small',match+' · '+(r.warning?'Sinalizou repetição':'Sem alerta')))
+        if(r.text)block.append(button((r.filtered?'Com alerta':'Sem alerta')+' · Abrir documento filtrado ↗',
+          ()=>start([r.text],'normal',r.source,r.ref)))
       }
       evidence.append(block)
     }
@@ -281,11 +416,16 @@ function impact(){
   const values=[...root.querySelectorAll('.knobs input')]
   if(values.some(f=>!f.value || !f.checkValidity())){
     $('#impact').textContent='Revise os limites dos campos.'
+    $('#balance').textContent=''
     return
   }
   const [eligible,saved,rate,cost]=values.map(f=>+f.value)
   const hours=2500*eligible/100*(saved-rate*cost/100)/60
   $('#impact').textContent=`${num(hours,1)} h/mês de capacidade líquida`
+  const margin=saved-rate*cost/100
+  const threshold=margin>0?Math.ceil(300/margin):Infinity
+  $('#balance').textContent='Com a hora a R$ 60 e custo mensal de R$ 300, '+
+    (threshold>2500?'o volume não cobre o custo neste cenário.':`são necessários ${num(threshold)} casos elegíveis por mês para cobrir o custo. Saldo equivalente de R$ ${num(hours*60-300,2)}.`)
 }
 async function study(){
   const {d1:a,d2:b}=await api('study')
@@ -310,6 +450,8 @@ async function study(){
     right.append(row,bar)
   }
   right.append(el('small','Classificação em TI interna. Não mede resolução no atendimento ao consumidor.'))
+  const signals=a.text.attempt, waiting=a.text.pending_attempt
+  left.append(el('p',`Há ${num(signals)} tentativas anteriores sinalizadas. Aguardam o cliente ${pct(waiting/signals)} desse grupo e ${pct((a.pending-waiting)/(a.total-signals))} dos demais. Essa diferença não explica a fila.`))
   pair.append(left,right)
   $('#data').replaceChildren(stat,pair)
   $('.knobs').oninput=impact

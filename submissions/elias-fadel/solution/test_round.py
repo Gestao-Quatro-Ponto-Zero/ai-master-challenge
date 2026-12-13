@@ -35,6 +35,16 @@ def test_reserved_inputs_and_first_scores():
     original = [{**r, **by_id[r["id"]]} for r in result["rows"]]
     for method in compare.METHODS:
         assert compare.score(original, method) == result["first"][method]
+        for key, value in frozen["scores"][method].items():
+            assert result["first"][method][key] == value
+
+
+def test_reserved_confirmation_followups():
+    data = compare.confirmations()
+    assert data["positive"] == data["negative"] == 12
+    assert len({row["id"] for row in data["rows"]}) == 24
+    assert data["current"]["false_close"] == 0
+    assert data["current"]["confirmed"] >= data["first"]["confirmed"]
 
 
 def test_excess_transfers_are_preferable_to_missing_a_risk():

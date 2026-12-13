@@ -1,5 +1,6 @@
 """Regressões com exemplos conhecidos. As entradas do sorteio exigem prepare.py."""
 from unittest.mock import patch
+from uuid import uuid4
 
 import pytest
 
@@ -61,3 +62,24 @@ def test_draw_to_draft_review(source, ref, excerpt, expected):
 def test_break_even_volume():
     cases = study.scenarios()["scenarios"]
     assert [row["break_even_cases"] for row in cases] == [429, None, None]
+
+
+@pytest.mark.skipif(not study.SAMPLES.is_file(), reason="Execute python prepare.py para gerar o sorteio")
+def test_lab_to_ticket_to_private_review(tmp_path, monkeypatch):
+    from fastapi.testclient import TestClient
+    import app
+
+    monkeypatch.setattr(app, "DB", tmp_path / "tickets.sqlite3")
+    with TestClient(app.API) as client:
+        rows = client.post("/api/evaluate").json()["handoff"]
+        assert len(rows) == 16
+        for row in rows:
+            if row["expected"] is None:
+                continue
+            payload = dict(request_id=str(uuid4()), source=row["source"], ref=row["ref"], messages=[row["text"]])
+            ticket = client.post("/api/tickets", json=payload).json()
+            url = "/api/tickets/" + ticket["id"]
+            take = dict(request_id=str(uuid4()), version=ticket["version"], kind="take")
+            assert client.post(url + "/events", json=take).json()["state"] == "human"
+            advice = client.post(url + "/draft", json={"text": "Limpe o cache."}).json()
+            assert bool(advice["warnings"]) == row["filtered"] == row["expected"]

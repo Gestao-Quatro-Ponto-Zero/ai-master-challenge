@@ -12,12 +12,13 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, ConfigDict
 
 import engine
-from intent import classify
+import trial
 import study
 
 ROOT = Path(__file__).resolve().parent
 DB = ROOT / "local" / "sessions.sqlite3"
 API = FastAPI(title="Continua")
+API.include_router(trial.router)
 Scenario = Literal["normal", "large", "format", "outage", "offline"]
 Mode = Literal["D1", "D2", "demo"]
 ARTICLES = engine.ARTICLES
@@ -33,12 +34,13 @@ class Start(Input):
     messages: list[str] = Field(min_length=1, max_length=8)
     source: Mode = "demo"
     ref: int | None = None
+    contact: bool = False
 
 
 class Event(Input):
     request_id: UUID
     version: int = Field(ge=0)
-    kind: Literal["customer", "take", "agent", "close"]
+    kind: Literal["customer", "take", "agent", "close", "request"]
     text: str = Field(default="", max_length=12000)
 
 
@@ -83,8 +85,15 @@ def append(ticket, who, text, **extra):
 def analyze(ticket):
     turns = [e["text"] for e in ticket["events"] if e["who"] == "customer"]
     decision = engine.decide(turns, ticket["scenario"])
+    if ticket.get("requested") and not decision["risk"]:
+        decision.update(intent="person", action="transfer", article=None,
+                        rationale="Pedido direto pelo botão de atendimento humano.",
+                        topic="Atendimento humano", reason="Transferência solicitada pelo cliente.",
+                        next_step="Assumir a conversa e conferir o relato.",
+                        reply="Encaminhei seu pedido à equipe. A conversa continua aqui.",
+                        draft="Vou seguir com você por aqui.")
+        decision["checks"] = ticket["decision"]["checks"] if "decision" in ticket else []
     decision["procedure"] = ARTICLES.get(decision["article"])
-    decision["intent"], decision["similarity"] = classify(turns[0])
     return decision
 
 
@@ -92,7 +101,8 @@ def apply_decision(ticket, decision):
     if ticket["state"] == "human" and not decision["risk"]:
         # Não exibir como executado um passo da política que a pessoa interrompeu.
         prior = ticket["decision"]
-        prior["facts"] = decision["facts"]
+        for field in ("facts", "intent", "similarity", "candidate", "rationale"):
+            prior[field] = decision[field]
         prior["next_step"] = "Conferir a última mensagem e decidir como prosseguir."
         prior["draft"] = ""
         return
@@ -113,7 +123,7 @@ def create(payload: Start):
         if con.execute("SELECT 1 FROM tickets WHERE id=?", (key,)).fetchone():
             return read(con, key)
     item = dict(id=key, state="bot", scenario=payload.scenario, source=payload.source,
-                ref=payload.ref, version=0, requests=[], events=[], suggestions=[])
+                ref=payload.ref, version=0, requests=[], events=[], suggestions=[], requested=payload.contact)
     for text in payload.messages:
         if not text.strip() or len(text) > 12000 or item["state"] == "resolved":
             raise HTTPException(422, "Mensagem vazia, longa demais ou caso já resolvido.")
@@ -160,6 +170,12 @@ def change(key: UUID, payload: Event):
                 t["decision"]["reason"] = "Transferência iniciada pelo atendente."
             t["state"] = "human"
             append(t, "system", "Atendente assumiu a conversa.")
+        elif payload.kind == "request" and t["state"] == "bot":
+            t["requested"] = True
+            if payload.text:
+                append(t, "customer", payload.text)
+            append(t, "customer", "Quero falar com uma pessoa.")
+            apply_decision(t, analyze(t))
         elif payload.kind == "customer":
             append(t, "customer", payload.text)
         elif payload.kind == "agent" and t["state"] == "human":
@@ -198,19 +214,35 @@ def report():
 def sample(source: Literal["D1", "D2"]):
     row = study.sample(source)
     if row is None:
-        raise HTTPException(404, "Prepare os CSVs com study.py para sortear outros registros.")
+        raise HTTPException(404, "Execute python prepare.py para atualizar os textos filtrados.")
     return row
 
 
 @API.get("/api/library")
 def library():
-    return {"articles": ARTICLES, "prepared": (ROOT / "local" / "samples.jsonl").exists()}
+    return {"articles": ARTICLES, "prepared": study.SAMPLES.is_file()}
 
 
 @API.post("/api/evaluate")
 def evaluate():
     from lab import run
     return run()
+
+
+@API.get("/api/compare")
+def benchmark():
+    import compare
+    return compare.run()
+
+
+@API.get("/api/tickets/{key}/contrast")
+def contrast(key: UUID):
+    opening = get(key)["events"][0]["text"]
+    result = []
+    for scenario in ("normal", "large", "outage"):
+        d = engine.decide([opening], scenario)
+        result.append({"scenario": scenario, "action": d["action"], "reason": d["reason"]})
+    return result
 
 
 API.mount("/", StaticFiles(directory=ROOT / "static", html=True), name="site")

@@ -55,17 +55,24 @@ TOO_LARGE = r"\b(?:grande demais|muito grande|excesso de tamanho|tamanho excedid
 BAD_FORMAT = r"\b(?:formato (?:incompativel|invalido|nao aceito)|unsupported (?:file )?format)\b"
 SERVER = (rf"\b(?:erro (?:no |do |de )?servidor|server error|erro (?:http )?[45]\d\d|timeout|"
           rf"{GONE} [oa] (?:botao|opcao)|(?:botao|opcao)(?: de (?:anexar|enviar|upload))? {GONE})\b")
-# A mensagem inteira deve confirmar sucesso. Uma ressalva ou dúvida pede avaliação humana.
 # Aceitar só combinações de frases conhecidas. Não basta encontrar "sucesso"
 # no meio de uma ressalva, de uma pergunta ou da citação de outro atendimento.
-DONE = (r"(?:consegui (?:enviar|anexar|fazer o upload)(?: (?:o |meu )?(?:arquivo|curriculo|anexo|pdf|documento))?|"
-        r"deu certo|funcionou|resolvido|enviei com sucesso|upload(?:ed)? successfully|it worked|"
-        r"(?:apareceu |consta )?[“\"']?enviado com sucesso[”\"']?|"
-        r"(?:o arquivo |o anexo |a declaracao |o documento )?(?:ja )?"
-        r"(?:foi (?:entregue|recebid[oa]|enviad[oa])|consta como (?:recebid[oa]|enviad[oa])))")
-SUCCESS = (r"^\s*(?:deu certo[!.]+ +)?(?:(?:reduzi|compactei|converti|salvei|diminui)"
-           r"(?: o (?:tamanho|arquivo)| (?:em|para) pdf)?(?: aqui)?(?:, foi de primeira)?(?: e |[,.!] +))?"
-           rf"(?:agora (?:sim[,!]? )?)?{DONE}(?:[!., ]+(?:valeu|obrigad[oa]|muito obrigad[oa]))?[.! ]*$")
+OBJECT = r"(?:(?:o |meu |o meu )?(?:arquivo|curriculo|cv|anexo|pdf|documento)|a declaracao)"
+SUBMITTED = (rf"(?:consegui (?:enviar|anexar|fazer o upload|concluir o envio)(?: d?{OBJECT})?|"
+             rf"anexei(?: {OBJECT})?|enviei com sucesso|(?:o site|o portal) aceitou {OBJECT}(?: de primeira)?|"
+             r"deu certo|agora foi|funcionou|resolvido|upload(?:ed)? successfully|it worked)")
+RECEIVED = (r"(?:(?:apareceu |consta )?[“\"']?enviado com sucesso[”\"']?|"
+            rf"(?:{OBJECT} )?(?:ja )?(?:foi (?:entregue|recebid[oa]|enviad[oa])|consta como (?:recebid[oa]|enviad[oa]))|"
+            r"(?:ja )?(?:recebi (?:a confirmacao do portal|o protocolo do envio)|"
+            rf"(?:o site|o portal) confirmou o recebimento(?: d{OBJECT})?))")
+PREPARATION = (r"(?:(?:consegui )?(?:reduzir?|compactei|converti|salvei|diminuir?)"
+               r"(?: o (?:tamanho|arquivo)| (?:em|para) pdf| (?:pra|para) \d+(?:[.,]\d+)?(?: mb)?)?"
+               r"(?: aqui)?(?:, foi de primeira)?|enviei (?:o arquivo|a versao|a copia) (?:mais leve|menor)|"
+               r"nao deu mais erro)")
+COURTESY = r"(?:valeu(?: demais)?|(?:muito )?obrigad[oa](?: pela ajuda)?|pode encerrar(?: o chamado)?)"
+SUCCESS = (rf"^\s*(?:deu certo[!.]+ +)?(?:{PREPARATION}(?: e |[,.!] +))?"
+           rf"(?:(?:agora|agora sim|dessa vez|prontinho|confirmo que)[,!]? +)?"
+           rf"(?:{SUBMITTED}(?: aqui| pelo portal)?|{RECEIVED})(?:[!., ]+{COURTESY})?[.! ]*$")
 NEG = (r"\b(?:nao|nem|nunca|sem|not|never|didn't|haven't|hasn't|no)"
        r"(?: (?:houve|tive|quero|estou|pedindo|preciso|precisa|de|cheguei|a|foi|"
        r"consegui|tentei|era|e|tem|esta|ainda|em|tried|to|falar|com|uma|um|converti|para|o|arquivo|"
@@ -143,16 +150,18 @@ def _read(raw, text, number, facts):
                     facts[key]["quote"] = raw[neg.start():m.end()]
             else:
                 note(key, key, m)
+    # Um requisito do portal não é uma propriedade do anexo.
+    requirements = {
+        "Tamanho informado": {m.end() for m in re.finditer(LIMIT, text)},
+        "Formato informado": {m.end() for m in re.finditer(PDF_REQUIRED, text)},
+    }
     for key, pattern in [("Limite informado", LIMIT), ("Tamanho informado", SIZE),
                          ("Excesso de tamanho", TOO_LARGE), ("Formato recusado", BAD_FORMAT),
                          ("Erro informado", SERVER), ("Exigência de PDF", PDF_REQUIRED),
                          ("Formato informado", r"\b(?:docx|pdf|word)\b"),
                          ("Confirmação", SUCCESS)]:
         for m in re.finditer(pattern, text):
-            if key == "Tamanho informado" and any(x.end() == m.end() for x in re.finditer(LIMIT, text)):
-                continue
-            # Uma exigência da plataforma não descreve o formato do anexo atual.
-            if key == "Formato informado" and any(x.end() == m.end() for x in re.finditer(PDF_REQUIRED, text)):
+            if m.end() in requirements.get(key, ()):
                 continue
             if _negative(text, m):
                 # Uma correção negativa invalida a afirmação correspondente.
@@ -216,7 +225,7 @@ def decide(messages: list[str], scenario: str, *, use_classifier=True) -> dict:
             topic = "Atendimento humano"
             handoff("Atendimento humano solicitado.", "Assumir a conversa.", "Já li o seu relato e vou seguir com você.")
         elif i == 1 and code != "upload":
-            handoff("Tema fora do fluxo de envio.", "Analisar o pedido.", "Vou verificar como ajudar com seu pedido.")
+            handoff(explanation, "Analisar o pedido.", "Vou verificar como ajudar com seu pedido.")
         else:
             topic = "Envio de arquivo"
             if not checks:

@@ -15,7 +15,8 @@ import re
 ROOT = Path(__file__).resolve().parent
 LOCAL = ROOT / "local"
 MODEL = LOCAL / "model.npz"
-SAMPLES = LOCAL / "samples.jsonl"
+# Uma instalação anterior pode ter eliminado termos essenciais como "cache".
+SAMPLES = LOCAL / "samples-v2.jsonl"
 
 # As posições de D2 e o vocabulário revisado da demonstração dependem desta versão.
 FILES = {
@@ -67,11 +68,13 @@ def _samples(version):
     return rows
 
 
-def sample(source: str) -> dict | None:
-    """Sorteia uma descrição de D1 ou um documento do teste de D2."""
+def sample(source: str, ref: int | None = None) -> dict | None:
+    """O laboratório pode fixar o ID para reproduzir o mesmo sorteio."""
     if not SAMPLES.is_file():
         return None
     rows = _samples(SAMPLES.stat().st_mtime_ns).get(source)
+    if ref is not None:
+        return next((r.copy() for r in rows if r["id"] == ref), None)
     return random.choice(rows).copy() if rows else None
 
 
