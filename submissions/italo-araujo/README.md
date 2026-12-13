@@ -1,11 +1,20 @@
 # Revenue Intelligence AI — Challenge 003 (Lead Scorer / RevOps)
 
-**Autor:** Ítalo Araújo · **GitHub:** solucoesnegociosentregas
+**Autor:** Ítalo Araújo · **GitHub:** solucoesnegociosentregas · **LinkedIn:** [linkedin.com/in/italoruanns](https://www.linkedin.com/in/italoruanns) · **Site:** [italorsaraujo.com.br](https://italorsaraujo.com.br/)
 **Aplicação online:** https://negociosentregues.app/
 
 > Solução criada por Ítalo Araújo, protegida por direitos autorais. Compartilhamento ou qualquer uso deste material somente com aprovação conjunta de Ítalo Araújo e do G4.
 
 ---
+
+## Sobre mim
+
+- **Nome:** Ítalo Araújo
+- **LinkedIn:** https://www.linkedin.com/in/italoruanns
+- **Site e blog:** https://italorsaraujo.com.br/, onde escrevo sobre negócios, TI e IA
+- **Challenge escolhido:** 003, Lead Scorer / RevOps
+
+São quase 20 anos unindo estratégia de negócios, tecnologia e dados. No LinkedIn e no site, compartilho conteúdos sobre como transformar áreas de negócio com IA, que é o mesmo raciocínio desta solução.
 
 ## 1. Resumo
 
