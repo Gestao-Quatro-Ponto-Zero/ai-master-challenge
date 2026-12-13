@@ -47,6 +47,8 @@ Páginas principais:
 |---|---|---|
 | Início / Meu foco | Vendedor | Prioridades do dia |
 | Pipeline de oportunidades | Vendedor | Kanban e lista, filtros, KPIs, score e explicação |
+| Consulta em linguagem natural (AI Copilot) | Vendedor e gestor | Perguntas sobre o pipeline, com os fatores do score de cada negócio citado |
+| Simulador de cenários (Revenue Simulator) | Gestor | Ajuste de alavancas e impacto na receita esperada do pipeline aberto |
 | Relatórios e Gestão | Gestor | Visão por vendedor, gerente, escritório, produto e conta; saúde do pipeline |
 | Ferramentas | Time de RevOps | Exportações, linha de comando e **API de score + explicação** |
 | Slack | Time | Envia as prioridades do dia a um canal |
@@ -90,7 +92,7 @@ Estas limitações são conhecidas e declaradas:
 3. **Conta ausente em 68% dos negócios abertos**, o que reduz o uso do fator "conta" justamente onde mais importa.
 4. **Armadilhas de dados tratadas:** o produto aparece como "GTXPro" no pipeline e "GTX Pro" no cadastro de produtos; `close_value` e `close_date` só existem para negócios fechados e não podem entrar no score de negócios abertos (vazamento).
 5. **Os 20 itens EV-001 a EV-020** são um checklist **funcional interno** (a aplicação faz o que o item descreve). Eles não comprovam acerto do score.
-6. **Backlog:** AI Copilot (consulta ao pipeline em linguagem natural) e Revenue Simulator (simulação de cenários comerciais).
+6. **Funcionalidades antes previstas como backlog já entregues:** o AI Copilot (consulta ao pipeline em linguagem natural) e o Revenue Simulator (simulação de cenários comerciais) já estão disponíveis na aplicação. As telas estão em `solution/EVIDENCIAS.md`.
 7. **Slack:** a página Slack da aplicação demonstra a funcionalidade de enviar as prioridades do dia a um canal. O envio é acionado por botão, e o texto enviado ainda mostra `**negrito**` literal, porque o Slack usa um asterisco só. Mais detalhes estão nos documentos em `docs/`.
 
 **Para evoluir e escalar:** executar o backtest e calibrar a probabilidade, tratar a conta ausente na origem, ligar o CRM em tempo real, agendar o envio no Slack, adicionar controle de acesso por perfil e medir o efeito sobre a conversão do time.
