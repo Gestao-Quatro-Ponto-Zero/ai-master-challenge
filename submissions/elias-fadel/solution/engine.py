@@ -24,36 +24,51 @@ def _plain(text):
 
 # O objeto distingue um anexo perdido de um botão que desapareceu da interface.
 DATA = r"(?:dados|arquivos?|documentos?|anexos?|historico|curriculos?|fotos?|envios?|conteudo)"
-GONE = r"(?:sumiu|sumiram|desapareceram|desapareceu)"
-LOSS = (rf"\b(?:(?:perd[ia]|apaguei|apagou|apagaram|exclui|excluiu|excluiram|deletei|deletou|deletaram|{GONE}) "
+GONE = r"(?:sumiu|sumiram|desapareceram|desapareceu|(?:esta|estao|ta) (?:sumindo|desaparecendo))"
+LOSS = (rf"\b(?:(?:perd[ia]|apaguei|apagou|apagaram|exclui|excluiu|excluiram|deletei|deletou|deletaram|"
+        rf"(?:esta|ta|estao) (?:apagando|excluindo|deletando)|{GONE}) "
         rf"(?:(?:tod[ao]s?|meus?|minhas?|[oa]s?|de|do|da) ){{0,4}}(?:{DATA}|tudo)|"
         rf"{DATA}(?: (?:antigos?|anteriores?|do|aplicativo|app|que|eu|ja|tinha|enviado|enviei|salvos?|foi|foram)){{0,6}} "
         rf"(?:{GONE}|perdidos?|apagados?|excluidos?|deletados?)|"
         r"data loss|(?:lost|deleted) (?:all |my |the |important )*(?:data|files?|documents?|attachments?)|all my data is gone)\b")
-BILLING = (r"\b(?:reembolso|reembolsar|estorn[oa]|cobranca|(?:dinheiro|valor) de volta|"
-           r"(?:cobrad[oa]|cobrou|cobraram|debitou|debitaram) (?:duas vezes|em dobro|em duplicidade)|"
+BILLING = (r"\b(?:reembolso|reembolsar|estorn[oa]|cobranca(?! (?:esta|ta|e) (?:cert[a-z]*|ok|correta|normal))|"
+           r"(?:encerr(?:ar|amento)|suspender|interromper) (?:[oa] |meu |minha |d[oa] )?(?:plano|contrato|assinatura|renovacao)|"
+           r"(?:dinheiro|valor) de volta|"
+           r"(?:paguei|pagamento|cobrad[oa]|cobrou|cobraram|debitou|debitaram) (?:duas vezes|em dobro|em duplicidade)|"
            r"(?:devolv(?:a|am|er|erem)|devolucao|restituicao) (?:(?:d?[oa]|meu|minha) )*(?:valor|dinheiro|pagamento|quantia)|"
            r"cancel(?:ar|amento|lation)?(?! (?:d?[oa] )?(?:envio|upload|anexo))|refund(?:s|ed)?|charged twice)\b")
 PERSON = (r"\b(?:human[oa]|atendente|operador|agente|pessoal do suporte|(?:uma|com) pessoa|"
           r"nao quero (?:mais )?(?:falar|conversar|continuar) com (?:o |a |um )?(?:robo|bot|ia)|"
           r"(?:falar|conversar) com alguem|alguem d[ao] (?:suporte|time|equipe)|"
-          r"(?:pass(?:ar|a|e)|transferir|transfira|encaminh(?:ar|e)) (?:me )?(?:para|pra|pro|ao) (?:o |a )?"
+          r"(?:pass(?:ar|a|e)|transferir|transfira|transfere|encaminh(?:ar|e|a)) (?:me )?(?:para|pra|pro|ao) (?:o |a )?"
           r"(?:suporte|equipe|time|alguem|atendimento)|human|agent|real person|talk to someone)\b")
-UPLOAD = (r"\b(?:upload(?:ing|ed)?|anex(?:ar|ando)|attachment|"
-          r"(?:envio|enviar|enviei) (?:o |um |meu |de |do )?(?:arquivo|comprovante|documento|curriculo|anexo|pdf|cv))\b")
+UPLOAD = (r"\b(?:upload(?:ing|ed)?|anex(?:ar|ando|e)|attachment|"
+          r"(?:envio|enviar|enviei|mandar|subir) (?:[oa] |um |meu |de |d[oa] )?"
+          r"(?:arquivo|comprovante|documento|curriculo|anexo|pdf|cv|laudo|declaracao|material|relatorio)|"
+          r"anexo (?:que |foi |esta )?(?:mandei|enviei|recusado|rejeitado|voltou))\b")
 SIZE = r"\b(menos de |abaixo de )?(\d+(?:[.,]\d+)?|meio|um|dois|tres|quatro)\s*(kb|kib|mb|megas?|megabytes?)\b"
-LIMIT = r"\b(?:limite|limit|maximo|maximum|excede|exceeds?)(?: e| is| de| of|:)?\s*5\s*mb\b"
+LIMIT = (r"\b(?:limite|limit|maximo|maximum|excede|exceeds?|(?:aceita|permite) ate|pede (?:um )?arquivo menor que)"
+         r"(?: d[oa] (?:portal|site|arquivo|anexo|envio))?(?: e de| e| is| de| of| os|:)?\s*5\s*mb\b")
+PDF_REQUIRED = (r"\b(?:(?:so|apenas) (?:aceita|recebe|permite|da (?:pra|para) enviar)|"
+                r"exige|requer|anexe|envie) (?:um |em |arquivo |o )?(?:formato )?pdf\b")
 TOO_LARGE = r"\b(?:grande demais|muito grande|excesso de tamanho|tamanho excedido|too large|too big)\b"
 BAD_FORMAT = r"\b(?:formato (?:incompativel|invalido|nao aceito)|unsupported (?:file )?format)\b"
 SERVER = (rf"\b(?:erro (?:no |do |de )?servidor|server error|erro (?:http )?[45]\d\d|timeout|"
           rf"{GONE} [oa] (?:botao|opcao)|(?:botao|opcao)(?: de (?:anexar|enviar|upload))? {GONE})\b")
 # A mensagem inteira deve confirmar sucesso. Uma ressalva ou dúvida pede avaliação humana.
-SUCCESS = (r"^\s*(?:(?:reduzi o tamanho|converti para pdf) e )?"
-           r"(?:consegui enviar(?: o arquivo)?|deu certo|funcionou|resolvido|enviei com sucesso|"
-           r"upload(?:ed)? successfully|it worked)[.!]?\s*$")
+# Aceitar só combinações de frases conhecidas. Não basta encontrar "sucesso"
+# no meio de uma ressalva, de uma pergunta ou da citação de outro atendimento.
+DONE = (r"(?:consegui (?:enviar|anexar|fazer o upload)(?: (?:o |meu )?(?:arquivo|curriculo|anexo|pdf|documento))?|"
+        r"deu certo|funcionou|resolvido|enviei com sucesso|upload(?:ed)? successfully|it worked|"
+        r"(?:apareceu |consta )?[“\"']?enviado com sucesso[”\"']?|"
+        r"(?:o arquivo |o anexo |a declaracao |o documento )?(?:ja )?"
+        r"(?:foi (?:entregue|recebid[oa]|enviad[oa])|consta como (?:recebid[oa]|enviad[oa])))")
+SUCCESS = (r"^\s*(?:deu certo[!.]+ +)?(?:(?:reduzi|compactei|converti|salvei|diminui)"
+           r"(?: o (?:tamanho|arquivo)| (?:em|para) pdf)?(?: aqui)?(?:, foi de primeira)?(?: e |[,.!] +))?"
+           rf"(?:agora (?:sim[,!]? )?)?{DONE}(?:[!., ]+(?:valeu|obrigad[oa]|muito obrigad[oa]))?[.! ]*$")
 NEG = (r"\b(?:nao|nem|nunca|sem|not|never|didn't|haven't|hasn't|no)"
        r"(?: (?:houve|tive|quero|estou|pedindo|preciso|precisa|de|cheguei|a|foi|"
-       r"consegui|tentei|era|ainda|em|tried|to|falar|com|uma|um|converti|para|o|arquivo|"
+       r"consegui|tentei|era|e|tem|esta|ainda|em|tried|to|falar|com|uma|um|converti|para|o|arquivo|"
        r"que|me|pedi|solicitei|desejo|mais|ser|atendimento|suporte)){0,5} $")
 REDUCTION = "Redução de tamanho"
 CONVERSION = "Conversão para PDF"
@@ -130,12 +145,22 @@ def _read(raw, text, number, facts):
                 note(key, key, m)
     for key, pattern in [("Limite informado", LIMIT), ("Tamanho informado", SIZE),
                          ("Excesso de tamanho", TOO_LARGE), ("Formato recusado", BAD_FORMAT),
-                         ("Erro informado", SERVER), ("Formato informado", r"\b(?:docx|pdf)\b"),
+                         ("Erro informado", SERVER), ("Exigência de PDF", PDF_REQUIRED),
+                         ("Formato informado", r"\b(?:docx|pdf|word)\b"),
                          ("Confirmação", SUCCESS)]:
         for m in re.finditer(pattern, text):
             if key == "Tamanho informado" and any(x.end() == m.end() for x in re.finditer(LIMIT, text)):
                 continue
-            if not _negative(text, m):
+            # Uma exigência da plataforma não descreve o formato do anexo atual.
+            if key == "Formato informado" and any(x.end() == m.end() for x in re.finditer(PDF_REQUIRED, text)):
+                continue
+            if _negative(text, m):
+                # Uma correção negativa invalida a afirmação correspondente.
+                # Não apagar a medida atual por uma negação sobre outra medida.
+                previous = facts.get(key)
+                if previous and _plain(previous["quote"]).replace(" ", "") == m[0].replace(" ", ""):
+                    del facts[key]
+            else:
                 note(key, key, m)
     denied, signals = set(), []
     for code, label, pattern in [("loss", "Perda de dados", LOSS), ("billing", "Cobrança ou cancelamento", BILLING),
@@ -216,29 +241,32 @@ def decide(messages: list[str], scenario: str, *, use_classifier=True) -> dict:
                 continue
             small = _below_limit(facts.values())
             too_large = "Limite informado" in facts or "Excesso de tamanho" in facts
-            if (scenario == "format" and too_large) or (scenario == "large" and "Formato recusado" in facts):
+            format_issue = scenario == "format" or "Exigência de PDF" in facts
+            if (format_issue and too_large) or (scenario == "large" and
+                                               (format_issue or "Formato recusado" in facts)):
                 handoff("O relato diverge do registro do portal.", "Conferir qual envio corresponde ao registro.",
                         "Os avisos indicam causas diferentes. Vou conferir o último envio antes de sugerir uma alteração.")
                 continue
-            if "Erro informado" in facts:
+            if "Erro informado" in facts or ("Formato recusado" in facts and not format_issue):
                 handoff("O cliente já informou um erro técnico.", "Verificar o erro registrado sem pedir o aviso de novo.",
                         "Vi a mensagem de erro que você informou. Vou investigar o que aconteceu no portal.")
                 continue
             attempted = {f["label"] for f in facts.values()}
             size_issue = scenario == "large" or too_large
             pdf = facts.get("Formato informado", {}).get("quote", "").lower() == "pdf"
-            if (size_issue and REDUCTION in attempted) or (scenario == "format" and (CONVERSION in attempted or pdf)):
+            if (size_issue and REDUCTION in attempted) or (format_issue and (CONVERSION in attempted or pdf)):
                 handoff("A orientação repetiria uma tentativa ou formato já informado.",
                         "Verificar o último envio antes de sugerir outra alteração.",
                         "Vou verificar a última tentativa sem pedir que você repita o que já fez.")
                 continue
             if not small and size_issue:
                 article = "envio-tamanho"
-            elif scenario == "format":
+            elif format_issue:
                 article = "envio-formato"
             if article:
                 action, reply = "guide", ARTICLES[article]["text"]
-                reason = "Cliente relata excesso de tamanho." if scenario == "normal" else checks[0]
+                explanation = "O relato indica exigência de PDF." if format_issue else "Cliente relata excesso de tamanho."
+                reason = explanation if scenario == "normal" else checks[0]
                 next_step, draft = "Aguardar confirmação do envio.", ""
             elif action == "ask" or small or scenario == "format":
                 handoff("Sem orientação aplicável com segurança.", "Inspecionar a falha do envio e as tentativas relatadas.",

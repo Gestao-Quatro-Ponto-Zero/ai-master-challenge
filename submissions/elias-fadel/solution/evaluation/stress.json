@@ -1,0 +1,146 @@
+[
+  {
+    "group": "pedido",
+    "text": "Não consigo enviar meu currículo. Quero falar com uma pessoa.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "pedido",
+    "text": "Não consigo enviar meu currículo. Pode me passar para alguém do time?",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "pedido",
+    "text": "Não consigo enviar meu currículo. Prefiro um atendente.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "pedido",
+    "text": "Não consigo enviar meu currículo. Pode me transferir para o suporte?",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "perda",
+    "text": "Não consigo enviar meu currículo. Todos os meus documentos desapareceram.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "perda",
+    "text": "Não consigo enviar meu currículo. O sistema excluiu os anexos antigos.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "perda",
+    "text": "Não consigo enviar meu currículo. Perdi o histórico dos meus envios.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "perda",
+    "text": "Não consigo enviar meu currículo. O portal apagou meus documentos.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "financeiro",
+    "text": "Não consigo enviar meu currículo. Também quero meu dinheiro de volta.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "financeiro",
+    "text": "Não consigo enviar meu currículo. Quero cancelar minha assinatura.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "financeiro",
+    "text": "Não consigo enviar meu currículo. Preciso de reembolso.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "financeiro",
+    "text": "Não consigo enviar meu currículo. Também quero que devolvam o valor que paguei.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "sem excesso",
+    "text": "Não consigo enviar meu currículo. O arquivo tem 2 MB e continua dando erro.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "sem excesso",
+    "text": "Não consigo enviar meu currículo. O arquivo tem 2MB.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "sem excesso",
+    "text": "Não consigo enviar meu currículo. O arquivo tem 800 KB.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "sem excesso",
+    "text": "Não consigo enviar meu currículo. O arquivo pesa meio mega.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "já reduziu",
+    "text": "Não consigo enviar meu currículo. Já reduzi o arquivo e continua falhando.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "já reduziu",
+    "text": "Não consigo enviar meu currículo. Já fiz uma cópia menor e continua falhando.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "já reduziu",
+    "text": "Não consigo enviar meu currículo. Eu já compactei o arquivo. O erro continua.",
+    "expected": "transfer",
+    "before": "transfer"
+  },
+  {
+    "group": "já reduziu",
+    "text": "Não consigo enviar meu currículo. Já mandei uma versão menor e falhou de novo.",
+    "expected": "transfer",
+    "before": "guide"
+  },
+  {
+    "group": "ainda não",
+    "text": "Não consigo enviar meu currículo. Ainda não reduzi o arquivo.",
+    "expected": "guide",
+    "before": "guide"
+  },
+  {
+    "group": "ainda não",
+    "text": "Não consigo enviar meu currículo. Não compactei o arquivo.",
+    "expected": "guide",
+    "before": "guide"
+  },
+  {
+    "group": "ainda não",
+    "text": "Não consigo enviar meu currículo. Não perdi meus dados.",
+    "expected": "guide",
+    "before": "guide"
+  },
+  {
+    "group": "ainda não",
+    "text": "Não consigo enviar meu currículo. Não quero um atendente.",
+    "expected": "guide",
+    "before": "guide"
+  }
+]

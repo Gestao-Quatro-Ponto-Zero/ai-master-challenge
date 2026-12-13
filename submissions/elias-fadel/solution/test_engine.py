@@ -151,6 +151,16 @@ def test_explicit_confirmation_after_reduction():
     assert decide([UPLOAD, "Consegui enviar!"], "large")["action"] == "resolved"
 
 
+@pytest.mark.parametrize("statement", [
+    "Agora funcionou, obrigada!", "Salvei em PDF e consegui enviar o documento.",
+    "Compactei o arquivo. Apareceu “Enviado com sucesso”.", "O anexo já foi recebido!",
+])
+def test_final_success_allows_courtesy_and_task_context(statement):
+    assert decide([UPLOAD, statement], "large")["action"] == "resolved"
+    for extra in [" Mas perdi o original.", " Ainda aparece um erro.", " Tem certeza?"]:
+        assert decide([UPLOAD, statement + extra], "large")["action"] == "transfer"
+
+
 @pytest.mark.parametrize("loss", [
     "O portal apagou todos os meus arquivos.", "Os arquivos foram excluídos.", "O site deletou meus dados.",
 ])
@@ -194,6 +204,10 @@ def test_denied_attempt_does_not_prevent_guidance():
     ("Perdi o histórico.", "loss"),
     ("Quero a devolução do valor da compra.", "billing"),
     ("O sistema me cobrou duas vezes.", "billing"),
+    ("Paguei duas vezes.", "billing"),
+    ("Meus arquivos estão sumindo.", "loss"),
+    ("O portal está apagando meus arquivos.", "loss"),
+    ("Me transfere para o suporte.", "person"),
     ("Prefiro um atendente porque pedi o estorno.", "billing"),
     ("Quero reembolso e meus documentos sumiram.", "loss"),
 ])
@@ -239,6 +253,26 @@ def test_latest_evidence_only_replaces_its_own_step():
     assert review("Envie uma cópia com menos de 5 MB.", facts)
     corrected = decide(messages + ["Corrigindo, o anexo tem 8 MB."], "large")
     assert not review("Reduza o tamanho.", corrected["facts"])
+
+
+@pytest.mark.parametrize("requirement", ["o limite é de", "o limite do portal é", "o site aceita até"])
+def test_portal_requirement_does_not_replace_the_size(requirement):
+    d = decide([UPLOAD + f" O arquivo tem 2 MB e {requirement} 5 MB."], "large")
+    assert d["action"] == "transfer"
+    assert review("Reduza o tamanho.", d["facts"])
+
+
+def test_negative_correction_retracts_current_claim_only():
+    first = UPLOAD + " Está em PDF e tem 2 MB."
+    d = decide([first, "Corrigindo, não é PDF e não tem 2 MB."], "offline")
+    assert not review("Reduza o tamanho e converta para PDF.", d["facts"])
+    d = decide([first, "É PDF e tem 2 MB, não 8 MB."], "offline")
+    assert len(review("Reduza o tamanho e converta para PDF.", d["facts"])) == 2
+
+
+def test_known_error_without_procedure_is_not_asked_again():
+    d = decide([UPLOAD + " O portal diz formato inválido."], "normal")
+    assert d["action"] == "transfer" and not d["article"]
 
 
 def test_disable_classifier_really_bypasses_it(monkeypatch):
