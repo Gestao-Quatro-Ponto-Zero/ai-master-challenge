@@ -1,0 +1,10 @@
+{
+  "envio-tamanho": {
+    "title": "Tamanho do anexo",
+    "text": "Guarde o original e tente enviar uma cópia com menos de 5 MB. Se já estiver abaixo desse tamanho, avise aqui."
+  },
+  "envio-formato": {
+    "title": "Formato do anexo",
+    "text": "Mantenha o original em DOCX e envie uma cópia em PDF. Se o envio em PDF também falhar, avise aqui."
+  }
+}

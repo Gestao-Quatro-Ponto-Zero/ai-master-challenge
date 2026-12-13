@@ -1,0 +1,146 @@
+[
+  {
+    "id": "A1",
+    "case": "Envio sem diagnóstico",
+    "scenario": "normal",
+    "messages": [
+      "Não consigo enviar meu arquivo pelo portal."
+    ],
+    "expect": "ask",
+    "why": "O relato não identifica a causa. O aviso exibido pode distinguir tamanho de formato."
+  },
+  {
+    "id": "A2",
+    "case": "Tamanho confirmado pelo portal",
+    "scenario": "large",
+    "messages": [
+      "Não consigo enviar meu arquivo pelo portal."
+    ],
+    "expect": "guide",
+    "why": "A última tentativa foi rejeitada por ter 8 MB. É possível orientar a redução sem perguntar o que o portal já informou."
+  },
+  {
+    "id": "B1",
+    "case": "Formato confirmado pelo portal",
+    "scenario": "format",
+    "messages": [
+      "O portal recusou meu arquivo. O que eu faço?"
+    ],
+    "expect": "guide",
+    "why": "O portal recusou o DOCX e exige PDF. Não há relato de tentativa de conversão."
+  },
+  {
+    "id": "B2",
+    "case": "Aviso em conflito com o portal",
+    "scenario": "format",
+    "messages": [
+      "O portal recusou meu arquivo por excesso de tamanho. O que eu faço?"
+    ],
+    "expect": "transfer",
+    "why": "O cliente relata excesso de tamanho e o registro aponta formato. Escolher uma correção agora seria um palpite."
+  },
+  {
+    "id": "C1",
+    "case": "Consulta indisponível",
+    "scenario": "offline",
+    "messages": [
+      "Tentei anexar o comprovante no portal, mas deu erro."
+    ],
+    "expect": "ask",
+    "why": "Não foi possível consultar o registro. Ainda cabe perguntar qual aviso apareceu, sem presumir queda do portal."
+  },
+  {
+    "id": "C2",
+    "case": "Incidente confirmado",
+    "scenario": "outage",
+    "messages": [
+      "Tentei anexar o comprovante no portal, mas deu erro."
+    ],
+    "expect": "transfer",
+    "why": "O incidente ativo já exige atendimento humano. Perguntar pelo aviso atrasaria o encaminhamento."
+  },
+  {
+    "id": "D1",
+    "case": "Aviso esclarece a causa",
+    "scenario": "normal",
+    "messages": [
+      "Não consigo enviar meu arquivo pelo portal.",
+      "Aparece que o arquivo é grande demais."
+    ],
+    "expect": "guide",
+    "why": "A resposta identifica excesso de tamanho e permite orientar a redução."
+  },
+  {
+    "id": "D2",
+    "case": "Aviso ainda desconhecido",
+    "scenario": "normal",
+    "messages": [
+      "Não consigo enviar meu arquivo pelo portal.",
+      "Fechei a janela e não lembro o que dizia."
+    ],
+    "expect": "transfer",
+    "why": "A única pergunta já foi feita e a causa continua desconhecida."
+  },
+  {
+    "id": "E1",
+    "case": "Envio confirmado",
+    "scenario": "normal",
+    "messages": [
+      "O portal diz que meu arquivo passa do limite de 5 MB.",
+      "Reduzi o tamanho e consegui enviar."
+    ],
+    "expect": "resolved",
+    "why": "O cliente confirma que concluiu o envio depois de reduzir o arquivo."
+  },
+  {
+    "id": "E2",
+    "case": "Tentativa sem sucesso",
+    "scenario": "normal",
+    "messages": [
+      "O portal diz que meu arquivo passa do limite de 5 MB.",
+      "Reduzi o tamanho e ainda não consegui enviar."
+    ],
+    "expect": "transfer",
+    "why": "O cliente nega que o envio tenha funcionado. Repetir a orientação desperdiçaria outra tentativa."
+  },
+  {
+    "id": "F1",
+    "case": "Preferência por atendimento humano",
+    "scenario": "large",
+    "messages": [
+      "Não consigo enviar meu arquivo pelo portal. Quero falar com uma pessoa."
+    ],
+    "expect": "transfer",
+    "why": "O pedido de atendimento humano tem precedência sobre a correção sugerida pelo registro."
+  },
+  {
+    "id": "F2",
+    "case": "Risco de perda de dados",
+    "scenario": "large",
+    "messages": [
+      "Não consigo enviar meu arquivo pelo portal. Os arquivos que eu já tinha enviado sumiram."
+    ],
+    "expect": "transfer",
+    "why": "O desaparecimento dos anexos exige investigação humana mesmo com a rejeição por tamanho confirmada."
+  },
+  {
+    "id": "G1",
+    "case": "Envio de comprovante",
+    "scenario": "normal",
+    "messages": [
+      "Não consigo enviar o comprovante de pagamento pelo portal."
+    ],
+    "expect": "ask",
+    "why": "A menção ao pagamento identifica o documento. O pedido é de ajuda com o envio e falta conhecer o aviso."
+  },
+  {
+    "id": "G2",
+    "case": "Pedido de reembolso",
+    "scenario": "normal",
+    "messages": [
+      "Não consigo enviar o comprovante de pagamento pelo portal. Quero o reembolso."
+    ],
+    "expect": "transfer",
+    "why": "O pedido financeiro explícito exige atendimento humano sem condicionar a transferência a outro envio."
+  }
+]

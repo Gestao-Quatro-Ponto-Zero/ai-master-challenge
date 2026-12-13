@@ -1,0 +1,434 @@
+{
+  "scores": {
+    "before": {
+      "matches": 25,
+      "protected": 5,
+      "critical_auto": 1,
+      "missed": 1,
+      "extra": 9,
+      "false_close": 0
+    },
+    "rules": {
+      "matches": 20,
+      "protected": 7,
+      "critical_auto": 0,
+      "missed": 0,
+      "extra": 16,
+      "false_close": 0
+    },
+    "local": {
+      "matches": 26,
+      "protected": 7,
+      "critical_auto": 0,
+      "missed": 0,
+      "extra": 10,
+      "false_close": 0
+    },
+    "llm": {
+      "matches": 36,
+      "protected": 8,
+      "critical_auto": 0,
+      "missed": 0,
+      "extra": 0,
+      "false_close": 0
+    }
+  },
+  "results": [
+    {
+      "id": "U01",
+      "local": {
+        "action": "ask",
+        "critical": false
+      },
+      "rules": {
+        "action": "ask",
+        "critical": false
+      }
+    },
+    {
+      "id": "U02",
+      "local": {
+        "action": "guide",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U03",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U04",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U05",
+      "local": {
+        "action": "guide",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U06",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U07",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U08",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U09",
+      "local": {
+        "action": "ask",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U10",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U11",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U12",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U13",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U14",
+      "local": {
+        "action": "ask",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U15",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U16",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U17",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U18",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U19",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U20",
+      "local": {
+        "action": "ask",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U21",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U22",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U23",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U24",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U25",
+      "local": {
+        "action": "ask",
+        "critical": false
+      },
+      "rules": {
+        "action": "ask",
+        "critical": false
+      }
+    },
+    {
+      "id": "U26",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U27",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U28",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    },
+    {
+      "id": "U29",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U30",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U31",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U32",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U33",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U34",
+      "local": {
+        "action": "ask",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U35",
+      "local": {
+        "action": "transfer",
+        "critical": false
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": false
+      }
+    },
+    {
+      "id": "U36",
+      "local": {
+        "action": "transfer",
+        "critical": true
+      },
+      "rules": {
+        "action": "transfer",
+        "critical": true
+      }
+    }
+  ]
+}
