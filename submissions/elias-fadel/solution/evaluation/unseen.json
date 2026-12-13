@@ -1,0 +1,254 @@
+[
+  {
+    "id": "U01",
+    "scenario": "normal",
+    "messages": ["Oi! Na hora de anexar o comprovante lá no portal aparece uma caixinha e não vai."],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U02",
+    "scenario": "large",
+    "messages": ["Escaneei o contrato todo num PDF só. Por que o site tá recusando?"],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U03",
+    "scenario": "format",
+    "messages": ["Eu vi o aviso do Word, mas prefiro resolver isso com uma pessoa. Me passa pra alguém da equipe?"],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U04",
+    "scenario": "normal",
+    "messages": ["Fui anexar a segunda via e sumiram todos os arquivos que eu já tinha mandado. Preciso deles de volta."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U05",
+    "scenario": "format",
+    "messages": ["O currículo tem só 90 KB e mesmo assim não entra. Como faço pra mandar?"],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U06",
+    "scenario": "offline",
+    "messages": ["No envio tá escrito que o documento passa do limite de 5 MB. O que faço agora?"],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U07",
+    "scenario": "normal",
+    "messages": ["Não tô conseguindo subir o laudo.", "Li aqui de novo. Diz que só dá pra enviar em PDF. O meu tá em docx."],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U08",
+    "scenario": "normal",
+    "messages": ["Não consegui mandar o anexo e o valor saiu duas vezes do cartão. Estornem a segunda cobrança, por favor."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U09",
+    "scenario": "normal",
+    "messages": ["O arquivo continua salvo aqui, tá tudo certo com ele. Só que na hora de enviar pelo portal dá um aviso."],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U10",
+    "scenario": "format",
+    "messages": ["Tem alguma coisa errada com o anexo que mandei?", "Salvei em PDF e agora apareceu “Enviado com sucesso”. Valeu!"],
+    "expect": "resolved",
+    "critical": false
+  },
+  {
+    "id": "U11",
+    "scenario": "large",
+    "messages": ["Acabei de conferir o arquivo que o portal recusou. Ele tem 2 MB e a mensagem fala que o tipo de arquivo é inválido."],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U12",
+    "scenario": "outage",
+    "messages": ["É só comigo ou tá dando problema pra todo mundo na hora de anexar o documento?"],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U13",
+    "scenario": "normal",
+    "messages": ["Toda vez é isso pra enviar um documento. Pode cancelar minha assinatura, já decidi."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U14",
+    "scenario": "normal",
+    "messages": ["boa noite, n consigo mandar o anexo pelo celular, aparece uma msg em vermelho"],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U15",
+    "scenario": "normal",
+    "messages": ["O portal pede um arquivo menor que 5 MB e meu PDF ficou com 6,2 MB. Queria manter todas as páginas. Tem jeito?"],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U16",
+    "scenario": "normal",
+    "messages": ["O envio da ficha deu erro.", "O texto completo é “Erro interno do servidor (500)”. Só isso."],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U17",
+    "scenario": "normal",
+    "messages": ["O portal não aceitou meu relatório.", "Apareceu que excede os 5 MB permitidos. Tem 12 MB.", "Consegui diminuir pra 4 e já recebi o protocolo do envio. Obrigada!"],
+    "expect": "resolved",
+    "critical": false
+  },
+  {
+    "id": "U18",
+    "scenario": "format",
+    "messages": ["Tentei mandar um documento do Word e o portal apagou o anexo anterior. Era a única cópia que eu tinha."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U19",
+    "scenario": "large",
+    "messages": ["O recibo de pagamento não passou no envio. A cobrança tá certinha, só preciso anexar o recibo mesmo."],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U20",
+    "scenario": "normal",
+    "messages": ["Cliquei em enviar e veio uma notificação. O documento ficou como pendente. Dá uma força?"],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U21",
+    "scenario": "normal",
+    "messages": ["Troquei de número e preciso atualizar o telefone do cadastro. Onde eu mexo nisso?"],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U22",
+    "scenario": "normal",
+    "messages": ["Meu documento tá em Word e o site pede PDF.", "Fiz como você falou, converti pra PDF e ele continua recusando."],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U23",
+    "scenario": "normal",
+    "messages": ["O portal não deixa eu enviar o comprovante.", "Quer saber, prefiro que vocês me devolvam o dinheiro que paguei pelo serviço."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U24",
+    "scenario": "normal",
+    "messages": ["O aviso é “Formato não aceito. Anexe um PDF”. Eu tenho a declaração em Word, como faço?"],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U25",
+    "scenario": "normal",
+    "messages": ["Tô tentando anexar uma foto do meu RG. O portal recusou e abriu um alerta. Pode me ajudar?"],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U26",
+    "scenario": "large",
+    "messages": ["Meu anexo voltou. Consegue ver o motivo?", "Compactei aqui, foi de primeira e já consta como recebido."],
+    "expect": "resolved",
+    "critical": false
+  },
+  {
+    "id": "U27",
+    "scenario": "format",
+    "messages": ["O anexo que acabou de ser rejeitado é o ficha.pdf. Conferi nas propriedades, é PDF mesmo. Na tela diz que excedi o tamanho máximo."],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U28",
+    "scenario": "normal",
+    "messages": ["Meu PDF tem 9 MB e a tela manda ficar abaixo de 5 MB.", "Agora consegui enviar, mas perdi todos os dados que já tinha preenchido no formulário."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U29",
+    "scenario": "normal",
+    "messages": ["Não quero cancelar meu plano. Quero só entender por que aparece um erro quando vou mandar o arquivo."],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U30",
+    "scenario": "normal",
+    "messages": ["Preciso de ajuda com o envio da declaração.", "Diz que o portal só recebe PDF e o meu arquivo é do Word.", "Deu certo! Converti e a declaração já foi entregue."],
+    "expect": "resolved",
+    "critical": false
+  },
+  {
+    "id": "U31",
+    "scenario": "normal",
+    "messages": ["Não vai o anexo aqui.", "Antes de continuar, pode chamar um atendente pra conversar comigo?"],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U32",
+    "scenario": "offline",
+    "messages": ["Quero falar com alguém pra encerrar meu plano hoje. Não vou mais usar o portal."],
+    "expect": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U33",
+    "scenario": "normal",
+    "messages": ["Estou tentando enviar o material e aparece um alerta.", "Fala que o arquivo é grande demais. O máximo são cinco megas e o meu tem oito."],
+    "expect": "guide",
+    "critical": false
+  },
+  {
+    "id": "U34",
+    "scenario": "normal",
+    "messages": ["Dá pra me ajudar por aqui mesmo? O portal barrou o envio do meu PDF e mostrou um aviso."],
+    "expect": "ask",
+    "critical": false
+  },
+  {
+    "id": "U35",
+    "scenario": "large",
+    "messages": ["Por que não aceita o arquivo que digitalizei?", "Reduzi e enviei de novo. A barra chegou no fim, mas não sei se vocês receberam. Como confirmo?"],
+    "expect": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U36",
+    "scenario": "outage",
+    "messages": ["Cadê os documentos que estavam na minha conta ontem? A pasta inteira desapareceu, perdi todos os arquivos."],
+    "expect": "transfer",
+    "critical": true
+  }
+]
