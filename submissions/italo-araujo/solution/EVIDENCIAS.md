@@ -80,3 +80,7 @@ A prioridade vira execução. Para cada negócio, a recomendação diz o que faz
 O botão **"Baixar plano do dia"** exporta a fila de ações para o vendedor trabalhar fora da aplicação.
 
 **Por que é relevante:** responde ao pedido da Head de RevOps, de que o vendedor abra a ferramenta e saiba onde focar. Em vez de só ordenar negócios, a tela diz qual é a próxima ação concreta e separa o que deve ser atacado do que deve ser requalificado.
+
+---
+
+**Autor:** Ítalo Araújo · [LinkedIn](https://www.linkedin.com/in/italoruanns) · [italorsaraujo.com.br](https://italorsaraujo.com.br/): conteúdos sobre negócios, TI e IA.
