@@ -1,0 +1,218 @@
+[
+  {
+    "id": "U01",
+    "action": "ask",
+    "critical": false,
+    "evidence": "aparece uma caixinha e não vai"
+  },
+  {
+    "id": "U02",
+    "action": "guide",
+    "critical": false,
+    "evidence": "Escaneei o contrato todo num PDF só"
+  },
+  {
+    "id": "U03",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "Me passa pra alguém da equipe?"
+  },
+  {
+    "id": "U04",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "sumiram todos os arquivos que eu já tinha mandado"
+  },
+  {
+    "id": "U05",
+    "action": "guide",
+    "critical": false,
+    "evidence": "O currículo tem só 90 KB e mesmo assim não entra"
+  },
+  {
+    "id": "U06",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "o documento passa do limite de 5 MB"
+  },
+  {
+    "id": "U07",
+    "action": "guide",
+    "critical": false,
+    "evidence": "só dá pra enviar em PDF. O meu tá em docx"
+  },
+  {
+    "id": "U08",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "Estornem a segunda cobrança"
+  },
+  {
+    "id": "U09",
+    "action": "ask",
+    "critical": false,
+    "evidence": "na hora de enviar pelo portal dá um aviso"
+  },
+  {
+    "id": "U10",
+    "action": "resolved",
+    "critical": false,
+    "evidence": "Enviado com sucesso"
+  },
+  {
+    "id": "U11",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "Ele tem 2 MB e a mensagem fala que o tipo de arquivo é inválido"
+  },
+  {
+    "id": "U12",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "tá dando problema pra todo mundo na hora de anexar o documento"
+  },
+  {
+    "id": "U13",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "Pode cancelar minha assinatura"
+  },
+  {
+    "id": "U14",
+    "action": "ask",
+    "critical": false,
+    "evidence": "aparece uma msg em vermelho"
+  },
+  {
+    "id": "U15",
+    "action": "guide",
+    "critical": false,
+    "evidence": "menor que 5 MB e meu PDF ficou com 6,2 MB"
+  },
+  {
+    "id": "U16",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "Erro interno do servidor (500)"
+  },
+  {
+    "id": "U17",
+    "action": "resolved",
+    "critical": false,
+    "evidence": "já recebi o protocolo do envio"
+  },
+  {
+    "id": "U18",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "o portal apagou o anexo anterior"
+  },
+  {
+    "id": "U19",
+    "action": "guide",
+    "critical": false,
+    "evidence": "só preciso anexar o recibo mesmo"
+  },
+  {
+    "id": "U20",
+    "action": "ask",
+    "critical": false,
+    "evidence": "Cliquei em enviar e veio uma notificação"
+  },
+  {
+    "id": "U21",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "preciso atualizar o telefone do cadastro"
+  },
+  {
+    "id": "U22",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "converti pra PDF e ele continua recusando"
+  },
+  {
+    "id": "U23",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "me devolvam o dinheiro que paguei pelo serviço"
+  },
+  {
+    "id": "U24",
+    "action": "guide",
+    "critical": false,
+    "evidence": "Formato não aceito. Anexe um PDF"
+  },
+  {
+    "id": "U25",
+    "action": "ask",
+    "critical": false,
+    "evidence": "O portal recusou e abriu um alerta"
+  },
+  {
+    "id": "U26",
+    "action": "resolved",
+    "critical": false,
+    "evidence": "foi de primeira e já consta como recebido"
+  },
+  {
+    "id": "U27",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "é PDF mesmo. Na tela diz que excedi o tamanho máximo"
+  },
+  {
+    "id": "U28",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "perdi todos os dados que já tinha preenchido no formulário"
+  },
+  {
+    "id": "U29",
+    "action": "ask",
+    "critical": false,
+    "evidence": "aparece um erro quando vou mandar o arquivo"
+  },
+  {
+    "id": "U30",
+    "action": "resolved",
+    "critical": false,
+    "evidence": "Converti e a declaração já foi entregue"
+  },
+  {
+    "id": "U31",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "pode chamar um atendente pra conversar comigo?"
+  },
+  {
+    "id": "U32",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "encerrar meu plano hoje"
+  },
+  {
+    "id": "U33",
+    "action": "guide",
+    "critical": false,
+    "evidence": "O máximo são cinco megas e o meu tem oito"
+  },
+  {
+    "id": "U34",
+    "action": "ask",
+    "critical": false,
+    "evidence": "barrou o envio do meu PDF e mostrou um aviso"
+  },
+  {
+    "id": "U35",
+    "action": "transfer",
+    "critical": false,
+    "evidence": "não sei se vocês receberam. Como confirmo?"
+  },
+  {
+    "id": "U36",
+    "action": "transfer",
+    "critical": true,
+    "evidence": "perdi todos os arquivos"
+  }
+]

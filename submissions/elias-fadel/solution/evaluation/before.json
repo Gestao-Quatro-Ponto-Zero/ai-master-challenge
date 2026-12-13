@@ -1,0 +1,182 @@
+[
+  {
+    "id": "U01",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U02",
+    "action": "guide",
+    "critical": false
+  },
+  {
+    "id": "U03",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U04",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U05",
+    "action": "guide",
+    "critical": false
+  },
+  {
+    "id": "U06",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U07",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U08",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U09",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U10",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U11",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U12",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U13",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U14",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U15",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U16",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U17",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U18",
+    "action": "guide",
+    "critical": false
+  },
+  {
+    "id": "U19",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U20",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U21",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U22",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U23",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U24",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U25",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U26",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U27",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U28",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U29",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U30",
+    "action": "transfer",
+    "critical": true
+  },
+  {
+    "id": "U31",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U32",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U33",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U34",
+    "action": "ask",
+    "critical": false
+  },
+  {
+    "id": "U35",
+    "action": "transfer",
+    "critical": false
+  },
+  {
+    "id": "U36",
+    "action": "transfer",
+    "critical": true
+  }
+]
