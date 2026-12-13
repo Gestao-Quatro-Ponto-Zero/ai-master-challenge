@@ -7,6 +7,7 @@ from collections import Counter
 from functools import lru_cache
 import hashlib
 import json
+from math import ceil
 from pathlib import Path
 import random
 import re
@@ -190,20 +191,38 @@ def customer_text(d):
     return result
 
 
+# Uma palavra rara pode inverter o sentido de uma tentativa. Só termos completos,
+# sem liberar identificadores por prefixo ou resgatar trechos do texto original.
+OPERATIONAL = frozenset("""
+    no not never neither nor without cannot can't didn't don't hasn't haven't hadn't
+    doesn't wasn't weren't couldn't won't wouldn't shouldn't unable failed failure
+    tried try please advise after the to have was did used still error persists
+    cache cookies clear cleared clearing delete deleted deleting remove removed
+    browser browsers chrome firefox incognito mode restart restarting restarted rebooted
+    upload uploading uploaded attachment attachments attach attached file resume
+    pdf docx converted compressed resized unsupported format timeout server
+    lost data loss refund cancellation cancel charged twice human agent
+    não nao nunca sem nem tentei limpei limpar limpeza de do o a já arquivo anexo
+    anexar envio enviar reduzi converti para reiniciei usei janela anônima
+""".split())
+# Capturar o contato ou identificador inteiro evita revelar pedaços como "cache".
+MASK_TOKEN = re.compile(r"\S*[@=/#\\\d]\S*|(?:\w+[.-])+\w+|\w+n't\b|\w+|[.,!?'-]", re.I)
+
+
+def mask_text(text, known):
+    """Filtra palavras e mantém negações intactas, inclusive em contrações."""
+    parts = []
+    for word in MASK_TOKEN.findall(text.replace("’", "'")):
+        key = word.lower()
+        safe = key in OPERATIONAL or key in known or word in ".,!?'-"
+        if safe or not parts or parts[-1] != "…":
+            parts.append(word if safe else "…")
+    line = re.sub(r" ([.,!?])| (') ", r"\1\2", " ".join(parts))
+    return line.replace("product_purchased", "{product_purchased}")
+
+
 def masked(texts, known):
-    """Somente palavras comuns e pontuação simples. Omite contatos, links e números."""
-    token = re.compile(r"\S*@\S*|(?:https?://|www\.)\S+|\w+|[.,!?'-]", re.I)
-
-    def clean(text):
-        parts = []
-        for word in token.findall(text):
-            safe = word.lower() in known or word in ".,!?'-"
-            if safe or not parts or parts[-1] != "…":
-                parts.append(word if safe else "…")
-        line = re.sub(r" ([.,!?])| (') ", r"\1\2", " ".join(parts))
-        return line.replace("product_purchased", "{product_purchased}")
-
-    return texts.map(clean)
+    return texts.map(lambda text: mask_text(text, known))
 
 
 def demos(d, documents, labels, train):
@@ -281,8 +300,10 @@ def scenarios():
     cost_hour, monthly_cost = 60, 300
     rows = []
     for rate in [.03, .10, .15]:
-        hours = monthly * eligible * (minutes - rate * correction) / 60
+        saved = minutes - rate * correction
+        hours = monthly * eligible * saved / 60
         rows.append({"rework": rate, "hours": round(hours, 2),
+                     "break_even_cases": ceil(monthly_cost * 60 / (saved * cost_hour)) if saved > 0 else None,
                      "net_equivalent_brl": round(hours * cost_hour - monthly_cost, 2)})
     return {"cases_month": int(monthly), "eligible": eligible, "minutes": minutes,
             "correction_min": correction, "cost_hour_brl": cost_hour,

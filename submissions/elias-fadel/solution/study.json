@@ -320,16 +320,19 @@
       {
         "rework": 0.03,
         "hours": 11.67,
+        "break_even_cases": 429,
         "net_equivalent_brl": 400.0
       },
       {
         "rework": 0.1,
         "hours": 0.0,
+        "break_even_cases": null,
         "net_equivalent_brl": -300.0
       },
       {
         "rework": 0.15,
         "hours": -8.33,
+        "break_even_cases": null,
         "net_equivalent_brl": -800.0
       }
     ]
@@ -401,7 +404,7 @@
     "cache": 66,
     "demo": {
       "total": 9571,
-      "top1": 0.8474558562323686,
+      "top1": 0.8479782676836276,
       "top2": 0.953505380837948
     }
   }

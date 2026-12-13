@@ -65,13 +65,27 @@ Esse modelo não superou a referência. O cadastro pode refletir informações p
 |---|---:|---:|
 | Categorias mais frequentes do treino | 28,34% | 50,74% |
 | TF-IDF e SVM linear, texto original | 85,17% | 95,28% |
-| Mesmo modelo, texto filtrado da demonstração (9.571 exemplos) | 84,75% | 95,35% |
+| Mesmo modelo, texto filtrado da demonstração (9.571 exemplos) | 84,80% | 95,35% |
 
 No teste original, o modelo acertou 8.152 primeiras sugestões (F1 macro 0,858). A segunda recuperou mais 968, deixando 452 sem a opção correta. Para permissões administrativas, só 73,2% das primeiras sugestões acertaram. O atendente deve poder rejeitar ambas.
 
 A mediana da diferença dos dois maiores escores na calibração definiu um corte exploratório. Das 4.621 previsões acima ou no corte, 68 erraram. Se a operação encaminhasse esses casos automaticamente, retendo previsões de acesso e permissões, **12 solicitações reais dessas classes escapariam da revisão**. A margem não mede probabilidade nem autoriza ação sensível.
 
 Apliquei o corte de TI às descrições de D1 apenas para testar mudança de domínio. Passariam 10,4%, contra 48,3% em D2. D1 não contém o gabarito de TI. Não há chave de junção, equivalência comprovada entre as categorias nem validação de atendimento em português.
+
+### O que se perdia no sorteio
+
+Nos [trechos já examinados](../solution/lab.py), a revisão do rascunho “Limpe o cache” alertava nos sete relatos de tentativa de D2. Ao usar o texto completo dos mesmos IDs pelo sorteio, o filtro de frequência ocultava a palavra *cache* e nenhuma das sete tentativas gerava alerta. A correção preserva um conjunto explícito de termos de atendimento e negações, inclusive *cleared*, *deleting*, *upload*, *attachment* e *haven't*, mantendo o bloqueio de contatos e identificadores.
+
+| Rascunho sobre cache nos mesmos casos de D2 | Alertas nas tentativas | Alertas indevidos nos controles |
+|---|---:|---:|
+| Trecho literal | 7/7 | 0/3 |
+| Sorteio antes da correção | 0/7 | 0/3 |
+| Sorteio depois da correção | 7/7 | 0/3 |
+
+Em D1, o sorteio manteve 1/1 alerta e 0/3 alertas indevidos. Dois textos ambíguos de D2 ficaram sem classificação. Os [testes de regressão](../solution/test_study.py) fixam apenas o ID sorteado e passam à política o mesmo texto filtrado que a demonstração recebe. A escolha dos termos usou esses exemplos conhecidos. O resultado verifica o conserto e não estima desempenho em novos casos.
+
+Nas 9.571 amostras filtradas de TI, os acertos de primeira opção passaram de 8.111 (84,75%) para 8.116 (84,80%). O total com a categoria entre as duas sugestões permaneceu em 9.126 (95,35%). A falha de continuidade passou despercebida pela métrica de classificação de fila.
 
 ## Quanto valeria evitar uma repetição?
 
@@ -83,12 +97,12 @@ Apliquei o corte de TI às descrições de D1 apenas para testar mudança de dom
 | 10% | 0 | −R$ 300 |
 | 15% | −8,3 | −R$ 800 |
 
-O equilíbrio em valor ocorre com 7% de correções. A capacidade recuperada só reduz caixa gasto se mudar o custo efetivo. A base não mede esses parâmetros. A taxa de erro de TI não foi usada para projetar retrabalho no atendimento ao consumidor.
+Com 3% de correções, cada elegível libera em média 0,7 minuto, equivalente a R$ 0,70. Para cobrir R$ 300 seriam necessários **429 elegíveis por mês** (300 ÷ 0,70, arredondado para cima). Com mil elegíveis, o equilíbrio em valor ocorre com 7% de correções. A partir de 10%, o ganho médio de tempo é nulo ou negativo. A capacidade recuperada só reduz caixa gasto se mudar o custo efetivo. A base não mede esses parâmetros. A taxa de erro de TI não foi usada para projetar retrabalho no atendimento ao consumidor.
 
 **Teste proposto.** Sortear casos elegíveis no primeiro contato entre fluxo atual e assistência com transferência de contexto. Comparar minutos ativos por caso sorteado, somando todas as equipes, correções e recontatos em sete dias. Registrar abertura, primeira ação útil, esperas por responsável, transferências e reaberturas. Revisores devem confrontar perguntas com o histórico disponível e o procedimento vigente para distinguir repetição de verificação obrigatória. Acompanhar abandono, resolução confirmada, erros sensíveis e satisfação com cobertura. Esse piloto separa tempo da equipe de espera do cliente e permite substituir as premissas financeiras.
 
 ## Reprodução
 
-Na pasta `solution`, execute `python study.py PASTA_CSV` com os dois CSVs descompactados do Kaggle, nos nomes originais ou com os prefixos `d1-` e `d2-`. O [script](../solution/study.py) confere os hashes, reproduz [os agregados](../solution/study.json) e cria o modelo e as amostras em `local/`. Testado com Python 3.13, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1 e scikit-learn 1.10.0. As sementes estão fixadas no código.
+Na pasta `solution`, execute `python prepare.py` ou `python study.py PASTA_CSV` com os dois CSVs descompactados do Kaggle, nos nomes originais ou com os prefixos `d1-` e `d2-`. O [script](../solution/study.py) confere os hashes, reproduz [os agregados](../solution/study.json) e cria o modelo e as amostras em `local/`. Execute `python -m pytest -q test_study.py` após a preparação para incluir a revisão dos IDs sorteados. Testado com Python 3.13, NumPy 2.5.5, pandas 3.1.2, SciPy 1.18.1 e scikit-learn 1.10.0. As sementes estão fixadas no código.
 
-O sorteio usa o ID de D1 e a posição de D2 a partir de 1, sem o cabeçalho. Em D2, só entram documentos do teste. A demonstração omite cadastro, links, contatos, números e termos raros. Reticências marcam omissões. Um documento de TI ficou sem termo elegível. O filtro reduz exposição de dados, mas não substitui revisão de privacidade para novas fontes. Os textos e pesos ficam locais.
+O sorteio usa o ID de D1 e a posição de D2 a partir de 1, sem o cabeçalho. Em D2, só entram documentos do teste. A demonstração omite cadastro, links, contatos, números e termos raros fora do vocabulário permitido. Reticências marcam omissões. Um documento de TI ficou sem termo elegível. O filtro reduz exposição de dados, mas não substitui revisão de privacidade para novas fontes. Os textos e pesos ficam locais.
