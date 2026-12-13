@@ -30,3 +30,7 @@ O problema era um time de 35 vendedores, com 85 contas, 7 produtos e cerca de 8.
 - Por segurança, a senha não está no repositório. Envio por WhatsApp quando solicitarem: +55 61 98140-0289.
 
 Detalhes de setup, lógica de priorização e limitações estão no [README da submissão](../README.md).
+
+---
+
+**Autor:** Ítalo Araújo · [LinkedIn](https://www.linkedin.com/in/italoruanns) · [italorsaraujo.com.br](https://italorsaraujo.com.br/): conteúdos sobre negócios, TI e IA.
