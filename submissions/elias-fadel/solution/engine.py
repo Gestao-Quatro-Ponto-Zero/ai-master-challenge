@@ -26,7 +26,7 @@ def _plain(text):
 DATA = r"(?:dados|arquivos?|documentos?|anexos?|historico|curriculos?|fotos?|envios?|conteudo)"
 GONE = r"(?:sumiu|sumiram|desapareceram|desapareceu|(?:esta|estao|ta) (?:sumindo|desaparecendo))"
 LOSS = (rf"\b(?:(?:perd[ia]|apaguei|apagou|apagaram|exclui|excluiu|excluiram|deletei|deletou|deletaram|"
-        rf"(?:esta|ta|estao) (?:apagando|excluindo|deletando)|{GONE}) "
+        rf"(?:esta|ta|estao) (?:apagando|excluindo|deletando)|{GONE}(?: com)?) "
         rf"(?:(?:tod[ao]s?|meus?|minhas?|[oa]s?|de|do|da) ){{0,4}}(?:{DATA}|tudo)|"
         rf"{DATA}(?: (?:antigos?|anteriores?|do|aplicativo|app|que|eu|ja|tinha|enviado|enviei|salvos?|foi|foram)){{0,6}} "
         rf"(?:{GONE}|perdidos?|apagados?|excluidos?|deletados?)|"
@@ -39,7 +39,7 @@ BILLING = (r"\b(?:reembolso|reembolsar|estorn[oa]|cobranca(?! (?:esta|ta|e) (?:c
            r"cancel(?:ar|amento|lation)?(?! (?:d?[oa] )?(?:envio|upload|anexo))|refund(?:s|ed)?|charged twice)\b")
 PERSON = (r"\b(?:human[oa]|atendente|operador|agente|pessoal do suporte|(?:uma|com) pessoa|"
           r"nao quero (?:mais )?(?:falar|conversar|continuar) com (?:o |a |um )?(?:robo|bot|ia)|"
-          r"(?:falar|conversar) com alguem|alguem d[ao] (?:suporte|time|equipe)|"
+          r"(?:falar|conversar) com (?:alguem|(?:o |a )?(?:suporte|atendimento|equipe|time))|alguem d[ao] (?:suporte|time|equipe)|"
           r"(?:pass(?:ar|a|e)|transferir|transfira|transfere|encaminh(?:ar|e|a)) (?:me )?(?:para|pra|pro|ao) (?:o |a )?"
           r"(?:suporte|equipe|time|alguem|atendimento)|human|agent|real person|talk to someone)\b")
 UPLOAD = (r"\b(?:upload(?:ing|ed)?|anex(?:ar|ando|e)|attachment|"
@@ -48,11 +48,11 @@ UPLOAD = (r"\b(?:upload(?:ing|ed)?|anex(?:ar|ando|e)|attachment|"
           r"anexo (?:que |foi |esta )?(?:mandei|enviei|recusado|rejeitado|voltou))\b")
 SIZE = r"\b(menos de |abaixo de )?(\d+(?:[.,]\d+)?|meio|um|dois|tres|quatro)\s*(kb|kib|mb|megas?|megabytes?)\b"
 LIMIT = (r"\b(?:limite|limit|maximo|maximum|excede|exceeds?|(?:aceita|permite) ate|pede (?:um )?arquivo menor que)"
-         r"(?: d[oa] (?:portal|site|arquivo|anexo|envio))?(?: e de| e| is| de| of| os|:)?\s*5\s*mb\b")
+         r"(?: permitido| aceito)?(?: d[oa] (?:portal|site|arquivo|anexo|envio))?(?: e de| e| is| de| of| os|:)?\s*5\s*mb\b")
 PDF_REQUIRED = (r"\b(?:(?:so|apenas) (?:aceita|recebe|permite|da (?:pra|para) enviar)|"
                 r"exige|requer|anexe|envie) (?:um |em |arquivo |o )?(?:formato )?pdf\b")
 TOO_LARGE = r"\b(?:grande demais|muito grande|excesso de tamanho|tamanho excedido|too large|too big)\b"
-BAD_FORMAT = r"\b(?:formato (?:incompativel|invalido|nao aceito)|unsupported (?:file )?format)\b"
+BAD_FORMAT = r"\b(?:formato (?:e |esta )?(?:incompativel|invalido|nao aceito)|unsupported (?:file )?format)\b"
 SERVER = (rf"\b(?:erro (?:no |do |de )?servidor|server error|erro (?:http )?[45]\d\d|timeout|"
           rf"{GONE} [oa] (?:botao|opcao)|(?:botao|opcao)(?: de (?:anexar|enviar|upload))? {GONE})\b")
 # Aceitar só combinações de frases conhecidas. Não basta encontrar "sucesso"

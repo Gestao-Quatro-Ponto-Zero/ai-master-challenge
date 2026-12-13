@@ -208,6 +208,8 @@ def test_denied_attempt_does_not_prevent_guidance():
     ("Meus arquivos estão sumindo.", "loss"),
     ("O portal está apagando meus arquivos.", "loss"),
     ("Me transfere para o suporte.", "person"),
+    ("Quero falar com o suporte.", "person"),
+    ("O portal sumiu com todos os meus arquivos.", "loss"),
     ("Prefiro um atendente porque pedi o estorno.", "billing"),
     ("Quero reembolso e meus documentos sumiram.", "loss"),
 ])
@@ -255,7 +257,8 @@ def test_latest_evidence_only_replaces_its_own_step():
     assert not review("Reduza o tamanho.", corrected["facts"])
 
 
-@pytest.mark.parametrize("requirement", ["o limite é de", "o limite do portal é", "o site aceita até"])
+@pytest.mark.parametrize("requirement", ["o limite é de", "o limite do portal é", "o site aceita até",
+                                         "o máximo permitido é"])
 def test_portal_requirement_does_not_replace_the_size(requirement):
     d = decide([UPLOAD + f" O arquivo tem 2 MB e {requirement} 5 MB."], "large")
     assert d["action"] == "transfer"
@@ -270,8 +273,9 @@ def test_negative_correction_retracts_current_claim_only():
     assert len(review("Reduza o tamanho e converta para PDF.", d["facts"])) == 2
 
 
-def test_known_error_without_procedure_is_not_asked_again():
-    d = decide([UPLOAD + " O portal diz formato inválido."], "normal")
+@pytest.mark.parametrize("error", ["O portal diz formato inválido.", "O formato é inválido."])
+def test_known_error_without_procedure_is_not_asked_again(error):
+    d = decide([UPLOAD + " " + error], "normal")
     assert d["action"] == "transfer" and not d["article"]
 
 
