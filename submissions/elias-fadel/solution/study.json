@@ -1,0 +1,408 @@
+{
+  "d1": {
+    "total": 8469,
+    "open": 2819,
+    "pending": 2881,
+    "closed": 2769,
+    "critical_open": 692,
+    "critical_pending": 711,
+    "first_response": {
+      "Closed": 2769,
+      "Open": 0,
+      "Pending Customer Response": 2881
+    },
+    "negative": 1365,
+    "zero": 2,
+    "positive": 1402,
+    "same_seconds": 2769,
+    "csat": 2.991332611050921,
+    "top2box": 0.39256049115204045,
+    "flags": 4709,
+    "extra_flags": 430,
+    "extra_by_status": {
+      "Pending Customer Response": 154,
+      "Open": 148,
+      "Closed": 128
+    },
+    "levels": {
+      "channel": {
+        "Chat": {
+          "Closed": 674,
+          "Open": 685,
+          "Pending Customer Response": 714,
+          "csat": 3.0831,
+          "positive_h": 7.4978,
+          "plus24_h": 11.555
+        },
+        "Email": {
+          "Closed": 720,
+          "Open": 701,
+          "Pending Customer Response": 722,
+          "csat": 2.9639,
+          "positive_h": 7.6587,
+          "plus24_h": 11.5461
+        },
+        "Phone": {
+          "Closed": 691,
+          "Open": 736,
+          "Pending Customer Response": 705,
+          "csat": 2.9522,
+          "positive_h": 7.2641,
+          "plus24_h": 12.0856
+        },
+        "Social media": {
+          "Closed": 684,
+          "Open": 697,
+          "Pending Customer Response": 740,
+          "csat": 2.9693,
+          "positive_h": 7.9117,
+          "plus24_h": 11.912
+        }
+      },
+      "type": {
+        "Billing inquiry": {
+          "Closed": 544,
+          "Open": 539,
+          "Pending Customer Response": 551,
+          "csat": 3.0276,
+          "positive_h": 7.0103,
+          "plus24_h": 11.7481
+        },
+        "Cancellation request": {
+          "Closed": 516,
+          "Open": 582,
+          "Pending Customer Response": 597,
+          "csat": 3.0291,
+          "positive_h": 7.6931,
+          "plus24_h": 11.5085
+        },
+        "Product inquiry": {
+          "Closed": 533,
+          "Open": 532,
+          "Pending Customer Response": 576,
+          "csat": 3.0169,
+          "positive_h": 7.7061,
+          "plus24_h": 12.1846
+        },
+        "Refund request": {
+          "Closed": 596,
+          "Open": 564,
+          "Pending Customer Response": 592,
+          "csat": 2.9346,
+          "positive_h": 8.1446,
+          "plus24_h": 11.9764
+        },
+        "Technical issue": {
+          "Closed": 580,
+          "Open": 602,
+          "Pending Customer Response": 565,
+          "csat": 2.9586,
+          "positive_h": 7.3652,
+          "plus24_h": 11.4458
+        }
+      },
+      "priority": {
+        "Critical": {
+          "Closed": 726,
+          "Open": 692,
+          "Pending Customer Response": 711,
+          "csat": 2.9587,
+          "positive_h": 7.147,
+          "plus24_h": 11.4357
+        },
+        "High": {
+          "Closed": 705,
+          "Open": 704,
+          "Pending Customer Response": 676,
+          "csat": 2.983,
+          "positive_h": 8.0748,
+          "plus24_h": 11.8461
+        },
+        "Low": {
+          "Closed": 644,
+          "Open": 696,
+          "Pending Customer Response": 723,
+          "csat": 3.0528,
+          "positive_h": 7.9953,
+          "plus24_h": 11.938
+        },
+        "Medium": {
+          "Closed": 694,
+          "Open": 727,
+          "Pending Customer Response": 771,
+          "csat": 2.9769,
+          "positive_h": 7.1714,
+          "plus24_h": 11.8996
+        }
+      }
+    },
+    "tests": {
+      "channel": {
+        "status_p": 0.77098,
+        "csat_p": 0.27845
+      },
+      "type": {
+        "status_p": 0.33937,
+        "csat_p": 0.69925
+      },
+      "priority": {
+        "status_p": 0.22697,
+        "csat_p": 0.6287
+      },
+      "combined": {
+        "status_p": 0.22257,
+        "csat_p": 0.5027
+      }
+    },
+    "combinations": 80,
+    "extremes": {
+      "csat": {
+        "min": {
+          "group": [
+            "Phone",
+            "Refund request",
+            "High"
+          ],
+          "n": 31,
+          "value": 2.290323
+        },
+        "max": {
+          "group": [
+            "Email",
+            "Product inquiry",
+            "High"
+          ],
+          "n": 35,
+          "value": 3.571429
+        },
+        "n_range": [
+          20,
+          49
+        ],
+        "as_extreme": 2750,
+        "draws": 9999
+      },
+      "top2box": {
+        "min": {
+          "group": [
+            "Phone",
+            "Refund request",
+            "High"
+          ],
+          "n": 31,
+          "value": 0.193548
+        },
+        "max": {
+          "group": [
+            "Email",
+            "Product inquiry",
+            "High"
+          ],
+          "n": 35,
+          "value": 0.628571
+        },
+        "n_range": [
+          20,
+          49
+        ],
+        "as_extreme": 3163,
+        "draws": 9999
+      },
+      "closed": {
+        "min": {
+          "group": [
+            "Phone",
+            "Cancellation request",
+            "Low"
+          ],
+          "n": 108,
+          "value": 0.194444
+        },
+        "max": {
+          "group": [
+            "Email",
+            "Refund request",
+            "High"
+          ],
+          "n": 106,
+          "value": 0.433962
+        },
+        "n_range": [
+          85,
+          136
+        ],
+        "as_extreme": 2682,
+        "draws": 9999
+      },
+      "pending": {
+        "min": {
+          "group": [
+            "Phone",
+            "Technical issue",
+            "Medium"
+          ],
+          "n": 97,
+          "value": 0.216495
+        },
+        "max": {
+          "group": [
+            "Chat",
+            "Billing inquiry",
+            "Medium"
+          ],
+          "n": 108,
+          "value": 0.462963
+        },
+        "n_range": [
+          85,
+          136
+        ],
+        "as_extreme": 2160,
+        "draws": 9999
+      },
+      "positive_h": {
+        "min": {
+          "group": [
+            "Phone",
+            "Cancellation request",
+            "High"
+          ],
+          "n": 12,
+          "value": 4.269444
+        },
+        "max": {
+          "group": [
+            "Chat",
+            "Refund request",
+            "High"
+          ],
+          "n": 22,
+          "value": 11.370455
+        },
+        "n_range": [
+          8,
+          28
+        ],
+        "as_extreme": 3660,
+        "draws": 9999
+      }
+    },
+    "text": {
+      "placeholder": 8469,
+      "repeated": 47,
+      "multiple_types": 42,
+      "attempt": 1449,
+      "pending_attempt": 496,
+      "cache": 231,
+      "same_cache_phrase": 228,
+      "type": {
+        "accuracy": 0.19612705159995278,
+        "baseline": 0.19659936238044634
+      },
+      "priority": {
+        "accuracy": 0.2494981697957256,
+        "baseline": 0.2588263077104735
+      },
+      "subject": {
+        "accuracy": 0.06057385759829968,
+        "baseline": 0.06388003306175463
+      }
+    }
+  },
+  "roi": {
+    "cases_month": 2500,
+    "eligible": 0.4,
+    "minutes": 1,
+    "correction_min": 10,
+    "cost_hour_brl": 60,
+    "monthly_cost_brl": 300,
+    "scenarios": [
+      {
+        "rework": 0.03,
+        "hours": 11.67,
+        "net_equivalent_brl": 400.0
+      },
+      {
+        "rework": 0.1,
+        "hours": 0.0,
+        "net_equivalent_brl": -300.0
+      },
+      {
+        "rework": 0.15,
+        "hours": -8.33,
+        "net_equivalent_brl": -800.0
+      }
+    ]
+  },
+  "sha256": {
+    "d1": "b06a9cde84da65db388bd964d75f88ee1eed96607cf75d0c35f09c3f11bf8bea",
+    "d2": "044fdace33fa564e1e60453f2941dafc95539c99878b0d32746950394b9dd4d4"
+  },
+  "d2": {
+    "total": 47837,
+    "classes": 8,
+    "train": 28572,
+    "calibration": 9693,
+    "test": 9572,
+    "top1": 0.8516506477225241,
+    "top2": 0.9527789385708316,
+    "missed": 452,
+    "correct": 8152,
+    "f1_macro": 0.8578806319143859,
+    "by_class": {
+      "Access": {
+        "n": 1414,
+        "top1": 0.8734087694483734,
+        "top2": 0.963932107496464
+      },
+      "Administrative rights": {
+        "n": 306,
+        "top1": 0.7320261437908496,
+        "top2": 0.8954248366013072
+      },
+      "HR Support": {
+        "n": 2144,
+        "top1": 0.8395522388059702,
+        "top2": 0.9468283582089553
+      },
+      "Hardware": {
+        "n": 2713,
+        "top1": 0.8617766310357537,
+        "top2": 0.9605602653888684
+      },
+      "Internal Project": {
+        "n": 427,
+        "top1": 0.8266978922716628,
+        "top2": 0.955503512880562
+      },
+      "Miscellaneous": {
+        "n": 1412,
+        "top1": 0.830028328611898,
+        "top2": 0.943342776203966
+      },
+      "Purchase": {
+        "n": 573,
+        "top1": 0.912739965095986,
+        "top2": 0.9546247818499127
+      },
+      "Storage": {
+        "n": 583,
+        "top1": 0.869639794168096,
+        "top2": 0.9605488850771869
+      }
+    },
+    "baseline_top1": 0.28343083994985374,
+    "baseline_top2": 0.5074174676138739,
+    "margin": 1.7373668854898328,
+    "above": 4621,
+    "errors_above": 68,
+    "unsafe": 12,
+    "transfer": 0.10402644940370764,
+    "cache": 66,
+    "demo": {
+      "total": 9571,
+      "top1": 0.8474558562323686,
+      "top2": 0.953505380837948
+    }
+  }
+}

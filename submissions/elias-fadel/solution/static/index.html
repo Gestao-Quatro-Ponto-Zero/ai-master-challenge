@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Continua · Atendimento</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/main.js" type="module"></script>
+</head>
+<body>
+<header><div class="shell bar">
+  <div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M10 24 5 30V15a10 10 0 0 1 10-10h9m2 7 5-6v15a10 10 0 0 1-10 10h-9M11 18h14"/></svg>Continua</div>
+  <nav aria-label="Áreas"><a href="#atendimento">Atendimento</a><a href="#laboratorio">Laboratório</a><a href="#diagnostico">Diagnóstico</a></nav>
+  <small class="local"><i></i>Execução local</small>
+</div></header>
+<main class="shell">
+  <div role="alert" id="error" hidden></div>
+  <section id="atendimento">
+    <div class="lead">
+      <div><p class="label">Simulador de suporte</p><h1>Um caso, uma conversa</h1></div>
+      <div class="buttons">
+        <button id="load" class="quiet">Abrir caso</button>
+        <button id="clear">+ Novo atendimento</button>
+      </div>
+    </div>
+    <div class="setup">
+      <label for="scenario">Portal simulado</label>
+      <select id="scenario">
+        <option value="normal">Sem registro do envio</option><option value="large">Recusado · 8 MB</option>
+        <option value="format">Recusado · DOCX</option><option value="outage">Incidente ativo</option>
+        <option value="offline">Consulta indisponível</option>
+      </select>
+      <span id="scenarioNote">Troque a condição para repetir o primeiro contato.</span>
+    </div>
+    <div class="columns">
+      <section class="panel chat" aria-label="Visão do cliente">
+        <div class="subhead"><h2>Conversa</h2><span id="record"></span></div>
+        <div class="messages" id="messages" aria-live="polite"></div>
+        <div class="compose">
+          <div class="pills" id="quick"></div>
+          <form id="send"><label class="sr" for="text">Mensagem do cliente</label>
+            <textarea id="text" maxlength="12000" placeholder="Escreva como cliente…" rows="2"></textarea>
+            <button aria-label="Enviar mensagem" title="Enviar mensagem" type="submit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></button>
+          </form>
+          <small id="helper">Use dados fictícios. Enter envia a mensagem.</small>
+        </div>
+      </section>
+      <section class="panel desk" aria-label="Visão do atendente">
+        <div class="subhead"><h2>Atendente</h2><span class="tag" id="state" aria-live="polite"></span></div>
+        <div id="context"></div>
+        <div class="agent" id="agent" hidden>
+          <label for="draft">Resposta do atendente</label>
+          <textarea id="draft" rows="3" maxlength="12000"></textarea>
+          <div id="warnings" aria-live="polite"></div>
+          <div class="buttons"><button class="quiet" id="close">Encerrar</button><button id="respond">Enviar resposta</button></div>
+        </div>
+        <div id="takeover"><button id="take">Assumir atendimento</button></div>
+      </section>
+    </div>
+    <details class="panel library"><summary>Base de conhecimento · procedimentos simulados</summary><div id="articles"></div></details>
+  </section>
+  <section id="laboratorio" hidden>
+    <div class="lead"><div><p class="label">Avaliação de decisões</p><h1>O que muda a conduta?</h1></div><button id="run">Executar de novo</button></div>
+    <p class="intro">14 casos simulados em 7 pares. O mesmo motor recebe a última fala, depois o histórico e, por fim, o histórico com a consulta ao portal. Cada coluna conta ações iguais às esperadas.</p>
+    <div id="scores" aria-live="polite" class="metrics"></div>
+    <div class="buttons filters"><button class="quiet" id="diff" aria-pressed="false">Só divergências</button><small id="timing"></small></div>
+    <div id="cases" class="panel"></div>
+    <p class="note">Referência proposta por um agente de IA antes da leitura do código. Houve ajustes após a primeira execução. Teste de regressão, sem validação humana, estimativa de produtividade ou garantia de generalização.</p>
+    <article class="panel calculator">
+      <p class="label">Transferência · trechos das bases</p>
+      <h2>O rascunho repete uma tentativa?</h2>
+      <p>O atendente escreveu “Limpe o cache”. Compare o alerta com a evidência de tentativa prévia em cada trecho. Todos contêm “cache”. Referência exploratória por leitura com IA, sem atribuir autoria.</p>
+      <div id="evidence"></div>
+    </article>
+  </section>
+  <section id="diagnostico" hidden>
+    <div class="lead"><div><p class="label">D1 · Atendimento ao cliente</p><h1>Onde investigar primeiro?</h1></div></div>
+    <div id="data"></div>
+    <section class="panel calculator">
+      <p class="label">Cenário ilustrativo · 2.500 chamados por mês</p>
+      <h2>Quanto retrabalho anula o ganho?</h2>
+      <div class="knobs">
+        <label>Elegíveis (%)<input id="eligible" type="number" min="0" max="100" value="40"></label>
+        <label>Minutos poupados<input id="saved" type="number" min="0" max="120" step="0.5" value="1"></label>
+        <label>Correções (%)<input id="rate" type="number" min="0" max="100" value="3"></label>
+        <label>Minutos por correção<input id="cost" type="number" min="0" max="120" value="10"></label>
+      </div>
+      <output id="impact" aria-live="polite"></output>
+      <p>Os minutos poupados já descontam a revisão de rotina. Um piloto com sessões de trabalho e recontatos pelo mesmo motivo deve medir o ganho real.</p>
+    </section>
+  </section>
+</main>
+<dialog id="picker"><div class="subhead"><h2>Abrir caso</h2><button class="quiet" id="dismiss">Voltar</button></div>
+  <div id="presets"></div>
+  <p id="available"></p><div class="buttons" id="random"></div>
+</dialog>
+</body>
+</html>
