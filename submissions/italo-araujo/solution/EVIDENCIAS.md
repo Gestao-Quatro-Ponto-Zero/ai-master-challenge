@@ -27,3 +27,28 @@ O vendedor ou gestor faz uma pergunta como faria a um analista. No exemplo, a pe
 Outras perguntas sugeridas na tela: "Quais 5 negócios devo atacar esta semana?", "Qual região tem mais receita esperada?", "Quais negócios do GTK 500 estão parados?" e "Por que o vendedor Darcel Schlecht tem tantos negócios prioritários?".
 
 > Esta funcionalidade aparecia como backlog ("AI Copilot") no planejamento inicial e já está disponível na aplicação.
+
+## 2. Simulação de cenários comerciais (Revenue Simulator)
+
+![Simulação de cenários comerciais](./screenshots/02-simulador-cenarios-comerciais.png)
+
+**Página:** Comercial → Simulador (`negociosentregues.app/simulador`) · **Data:** 13/12/2026
+
+O gestor ajusta alavancas comerciais e vê na hora como muda a receita esperada do pipeline aberto. A receita esperada é a soma de chance de ganho × valor de cada negócio. A base usada foi "Dados reais do CRM".
+
+**Alavancas disponíveis:** variação na chance de ganho, variação no valor dos negócios, negócios parados recuperados e score mínimo para trabalhar um negócio. Há também cenários prontos: Atual, Conservador, Foco nos prioritários e Otimista.
+
+**Cenário da tela:** chance de ganho +15%, valor dos negócios 0%, parados recuperados 0% e score mínimo 50.
+
+| Indicador | Valor |
+|---|---|
+| Receita esperada atual | **$1.160.556** |
+| Receita no cenário | **$1.223.057** |
+| Diferença | **+$62.501** |
+| Negócios trabalhados | **596** |
+
+**Como a simulação é calculada:** a chance de cada negócio é multiplicada pela variação escolhida, com limite de 95%. O valor é ajustado pela variação de ticket. Negócios abaixo do score mínimo deixam de contar, e os parados recuperados entram com $0. A própria tela avisa que é uma simulação, não uma previsão garantida.
+
+**Por que é relevante:** o gestor deixa de discutir metas no feeling e passa a comparar cenários com números do próprio pipeline. Por exemplo, ele vê quanto vale aumentar a conversão versus focar só nos negócios com score alto.
+
+> Esta funcionalidade aparecia como backlog ("Revenue Simulator") no planejamento inicial e já está disponível na aplicação.
