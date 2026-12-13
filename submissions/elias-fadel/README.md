@@ -8,11 +8,13 @@
 
 ## Executive Summary
 
-Uma pessoa que já limpou o cache e tentou uma janela anônima deveria chegar ao especialista sem refazer esses passos. Encontrei menções padronizadas a tentativas sem sucesso em **1.449 de 8.469** relatos, mas a frequência de espera pelo cliente é quase igual nos demais casos. Construí o **Continua** para testar uma hipótese mais específica, a de que a próxima ação melhora quando o suporte aproveita o que a pessoa já disse e consulta o sistema antes de perguntar. Em 14 casos simulados, houve 9 decisões compatíveis com a referência usando só a última mensagem, 10 com o histórico e 13 com o histórico e o portal. Recomendo um piloto assistido para medir repetições e minutos ativos antes de estimar retorno.
+**Eu começaria com um piloto do revisor de respostas em um canal escrito.** Se o cliente já limpou o cache, quem assume o caso deve saber disso antes de pedir outra limpeza. Há **1.449 relatos com sinais de tentativa frustrada em 8.469 tickets**. A espera pelo cliente é quase igual com e sem esse sinal. Faltam as respostas dos atendentes para saber quantas solicitações se repetiram.
+
+O **Continua** consulta um portal simulado antes de perguntar, transfere a conversa com as evidências e avisa quando o rascunho repete uma tentativa. No primeiro teste com 36 diálogos novos, o motor encaminhou os oito casos críticos e marcou sete como risco. Também encaminhou dez casos a mais que a referência. Eu manteria a decisão final com o atendente até medir erros, minutos ativos e recontatos em operação.
 
 ## Solução
 
-[Diagnóstico e cenários de custo](docs/diagnostico.md) · [Código](solution/) · [Log de trabalho](process-log/README.md)
+[Diagnóstico e custo](docs/diagnostico.md) · [Testes, falhas e comparação com LLM](docs/validacao.md) · [Código](solution/) · [Log de trabalho](process-log/README.md)
 
 ![Cliente relata que o envio continua falhando. Ao assumir, a pessoa vê as evidências e recebe um alerta ao redigir uma tarefa já cumprida.](docs/atendimento.png)
 
@@ -32,11 +34,12 @@ Abra [o simulador](http://127.0.0.1:8000). Os dois papéis estão na mesma pági
 
 ### Roteiro de demonstração
 
-1. Em **Atendimento**, leia a pergunta sobre o aviso de erro. Mude o portal para **Recusado · 8 MB**. A mesma mensagem inicial ganha uma orientação direta porque a causa está disponível. Cada troca inicia uma nova simulação com a primeira fala.
+1. Em **Atendimento**, clique em **Comparar cenários**. O mesmo relato pede uma pergunta sem registro do envio, uma orientação se o portal recusou 8 MB e uma transferência se há incidente. Clique em **Recusado · 8 MB** para repetir a primeira fala nessa condição.
 2. Escolha **Ainda falha com 2 MB** e **Assumir atendimento**. Escreva “Limpe o cache e tente em janela anônima” no rascunho. Confira os alertas e clique em uma evidência para localizar a mensagem de origem. Antes de enviar, corrija pelo lado do cliente com “Na verdade, não limpei o cache”. O alerta de cache perde a justificativa.
 3. Em **Abrir caso**, experimente a perda de dados de D1 ou o envio de currículo de D2. Em **Novo atendimento**, use uma frase sua. Um pedido de atendimento humano ou um risco identificado interrompe a automação.
-4. Em **Laboratório**, selecione **Só divergências**. Abra C1 e compare a decisão do motor com a referência. Abaixo, veja o que acontece com o mesmo rascunho sobre cache em 16 trechos dos dados.
-5. Em **Diagnóstico**, altere as correções de 3% para 10%. No cenário exibido, o retrabalho consome toda a capacidade recuperada.
+4. Em **Laboratório**, abra U30 e reproduza o erro. Compare as primeiras medições com a regressão. Expanda o teste adicional das 24 confirmações. Em **Pares de desenvolvimento**, selecione **Só divergências** para examinar C1. Abaixo, compare os alertas nos 16 trechos das bases.
+5. Abra [Medir meu tempo](http://127.0.0.1:8000/ensaio.html) para revisar 12 rascunhos com e sem assistência. As respostas e tempos ficam na máquina em `local/trial.sqlite3`. Não há transmissão a serviços externos.
+6. Em **Diagnóstico**, altere as correções de 3% para 10%. No cenário exibido, o retrabalho consome toda a capacidade recuperada.
 
 ### Abordagem
 
@@ -56,9 +59,12 @@ Preferi duas orientações fictícias, explícitas e testáveis. As resoluções
 | Onde investigar em D1? | 692 críticos sem primeira resposta registrada e 711 aguardando o cliente | Auditar idade, responsável e último pedido antes de impor novas perguntas. |
 | Qual canal é mais lento? | Telefone vai de 7,26 h a 12,09 h conforme o tratamento dos horários invertidos | A escolha de limpeza inverte a ordem. Não há ranking confiável de duração. |
 | O classificador ajuda em TI? | 85,17% na primeira sugestão e 95,28% entre duas, em 9.572 documentos de teste | Em 452 casos nenhuma das duas continha a categoria de referência. |
-| O contexto muda a decisão? | 9 → 10 → 13 acertos em 14 casos simulados | O portal melhora quatro decisões e piora uma pela referência proposta. O histórico sozinho acrescenta um acerto. |
+| O contexto muda a decisão? | 8 → 10 → 13 acertos em 14 casos de desenvolvimento | O histórico acrescenta dois acertos. A consulta ao portal melhora quatro decisões e piora uma. |
+| A classificação de abertura ajuda? | No primeiro teste reservado, 20/36 ações com regras e 26/36 com o classificador local | O LLM em lote fez 36/36. O mesmo modelo criou a referência em outro contexto, o que pode favorecer o resultado. |
+| A filtragem preserva tentativas? | De 0/7 para 7/7 alertas de cache em textos de TI conhecidos, com 0/3 falsos alertas | O erro anterior só aparecia ao testar a versão filtrada entregue pelo sorteio. |
+| Quando a assistência se paga? | A partir de 429 elegíveis por mês no exemplo com 3% de correções | Supus um minuto poupado após revisão, dez minutos por correção, R$ 60/h e R$ 300 mensais. Restam 0,7 minuto por elegível. |
 
-Na pasta `solution`, rode `python -m pytest -q` para a regressão e `python lab.py` para inspecionar os casos. O laboratório preserva o gabarito anterior aos ajustes. Os testes conferem o comportamento implementado. Uma divergência de política continua visível mesmo com os testes de software passando.
+Na pasta `solution`, rode `python -m pytest -q` para testar o software. Os testes com os documentos filtrados exigem `python prepare.py`. Rode `python compare.py` para auditar os lotes reservados e `python lab.py` para inspecionar os pares e os trechos. O laboratório preserva as falhas da primeira execução. Os **35/36 atuais são regressão após ajustes**, com um encaminhamento desnecessário em U30.
 
 ### Recomendações
 
@@ -78,6 +84,7 @@ O protótipo cobre falhas no envio de arquivos. Linguagem ambígua, paráfrases 
 |---|---|
 | Codex e subagentes | Explorar as bases, implementar o fluxo, escrever testes e revisar decisões em paralelo |
 | Subagente avaliador | Propor uma referência antes de ler o motor e tentar quebrar o fluxo após a implementação |
+| GPT-6.3-Astra em contextos separados | Gerar casos sintéticos, prever decisões sem gabarito e revisar o que a comparação permite concluir |
 
 ### Workflow
 
@@ -95,6 +102,7 @@ Minha escolha foi atacar o trabalho evitável já no primeiro contato, manter a 
 
 - [x] [Narrativa do processo e correções](process-log/README.md)
 - [x] [Captura da demonstração](docs/atendimento.png)
+- [x] [Laboratório](docs/laboratorio.png), [protocolo](solution/evaluation/protocolo.md) e [primeira medição](solution/evaluation/first.json)
 - [x] [Casos de aceitação](solution/acceptance.json), testes automatizados e histórico de commits
 
 _Submissão de 13 de dezembro de 2026._

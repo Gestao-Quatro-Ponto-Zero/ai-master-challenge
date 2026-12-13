@@ -41,7 +41,21 @@ Para conferir a transferência, o [laboratório](../solution/lab.py) testa o ras
 
 A revisão perdeu “after deleting cache” no documento 39.660. Acrescentei essa construção e um controle negativo para a instrução “please delete the cache”. No lote revisado, o alerta coincide em 4/4 de D1 e 10/10 de D2 com a referência produzida com IA. Isso verifica regressões conhecidas. Falta uma amostra inédita anotada por humanos antes de medir qualidade geral.
 
-## 5. Verificações e próximo experimento
+## 5. O caso que passou no laboratório e falhou na aplicação
+
+Uma nova revisão tentou reproduzir o alerta no documento 39.287 de D2 usando o sorteio. A palavra “cache” aparecia em apenas 40 documentos do treino, abaixo do corte de 80 do filtro. A classificação de TI parecia saudável, mas o revisor perdeu os sete alertas conhecidos de D2. Preservar somente “cache” recuperou um alerta. Foi preciso preservar também verbos e negações. Passei a versionar o arquivo de amostras, reproduzir a filtragem na tela e testar o percurso completo pela API.
+
+Havia ainda duas interpretações concorrentes do primeiro contato. O painel exibia a hipótese do modelo e a ação seguia o primeiro sinal detectado. Uma orientação de envio podia encobrir o pedido de uma pessoa ou a perda do histórico. O motor agora concilia as evidências e registra o motivo da escolha. Também compara o tamanho atual com o limite e considera correções do cliente. As [24 variações dirigidas](../solution/evaluation/stress.json) passaram de 15 para 24 acertos. São casos conhecidos.
+
+## 6. O que a comparação mudou
+
+Congelei os casos antes de medir e pedi a um agente separado que previsse a ação vendo só a instrução e as entradas. Na [primeira execução](../solution/evaluation/first.json), a política revisada com classificador acertou 26 de 36 ações, uma a mais que a versão original. O LLM acertou 36. A referência veio do mesmo modelo em outra sessão. Eu testaria essa diferença em tickets com revisão humana antes de acrescentar dependência externa ao fluxo.
+
+Uma revisão com a perspectiva de CTO questionou o indicador de zero encerramentos incorretos. O motor também havia perdido as quatro confirmações válidas. Acrescentei a métrica de sucesso reconhecido e pedi outras 24 réplicas a um agente sem acesso ao código. O motor reconheceu só uma das 12 confirmações. Depois de abrir esse lote, revisei as expressões de sucesso e deixei claro quando o botão encerra o atendimento. Os [resultados](../docs/validacao.md) separam a primeira execução dos ajustes.
+
+Essa rodada mudou também o roteiro de avaliação. O botão de comparação isola o efeito do portal na mesma abertura. O laboratório permite reproduzir as divergências. O ensaio local compara a revisão de pedidos repetidos com e sem assistência. A ordem dos blocos e possíveis interrupções aparecem no resultado, pois influenciam o tempo observado.
+
+## 7. Verificações e próximo experimento
 
 - Reinstalação em ambiente isolado, execução dos testes e do laboratório, reprodução dos agregados e conferência da versão dos CSVs.
 - Teste de concorrência com geração atrasada. A mensagem do cliente fica salva e a pessoa consegue assumir antes de a resposta ser publicada. O retorno atrasado não envia uma nova mensagem.
