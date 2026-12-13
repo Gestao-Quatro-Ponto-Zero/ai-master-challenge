@@ -69,3 +69,7 @@ git tag -a v1.2 -m "Backtest e calibração da probabilidade"
 - Envio agendado das prioridades no Slack.
 - Controle de acesso por perfil.
 - Medição do efeito sobre a conversão do time.
+
+---
+
+**Autor:** Ítalo Araújo · [LinkedIn](https://www.linkedin.com/in/italoruanns) · [italorsaraujo.com.br](https://italorsaraujo.com.br/): conteúdos sobre negócios, TI e IA.
