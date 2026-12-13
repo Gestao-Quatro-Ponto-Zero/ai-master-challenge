@@ -2,6 +2,8 @@
 
 Concluí minha submissão do AI Master Challenge. Escolhi o Challenge 003 (Lead Scorer / RevOps). A entrega já está no repositório oficial do G4, pelo Pull Request, como pede o guia de submissão.
 
+> **Sobre o autor:** Ítalo Araújo, com quase 20 anos unindo estratégia de negócios, tecnologia e dados. Escrevo sobre negócios, TI e IA no site **[italorsaraujo.com.br](https://italorsaraujo.com.br/)** e no **[LinkedIn](https://www.linkedin.com/in/italoruanns)**.
+
 ## 1. Onde está a entrega
 
 - **Pull Request #260:** https://github.com/Gestao-Quatro-Ponto-Zero/ai-master-challenge/pull/260
@@ -56,5 +58,5 @@ Muito obrigado pela oportunidade!
 **Ítalo Araújo**
 WhatsApp: +55 61 98140-0289
 LinkedIn: https://www.linkedin.com/in/italoruanns
-Blog: https://italorsaraujo.com.br/
+Site e blog (negócios, TI e IA): https://italorsaraujo.com.br/
 GitHub: solucoesnegociosentregas
