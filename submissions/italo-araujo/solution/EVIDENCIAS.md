@@ -52,3 +52,31 @@ O gestor ajusta alavancas comerciais e vê na hora como muda a receita esperada 
 **Por que é relevante:** o gestor deixa de discutir metas no feeling e passa a comparar cenários com números do próprio pipeline. Por exemplo, ele vê quanto vale aumentar a conversão versus focar só nos negócios com score alto.
 
 > Esta funcionalidade aparecia como backlog ("Revenue Simulator") no planejamento inicial e já está disponível na aplicação.
+
+## 3. Próxima melhor ação, negócio por negócio (Next Best Action)
+
+![Próxima melhor ação com filtros](./screenshots/03-proxima-melhor-acao.png)
+
+**Página:** Comercial → Next Best Action · **Data:** 13/12/2026
+
+A prioridade vira execução. Para cada negócio, a recomendação diz o que fazer, por qual canal, quando agir e como conduzir o contato. A recomendação não altera o score nem a chance de ganho, e a referência histórica é 31/12/2017.
+
+**Filtros combináveis:** base de dados, vendedor, tipo de ação e busca por conta, produto ou ID. Na tela, os filtros estão em "Dados reais do CRM", vendedor **Darcel Schlecht** e "Todas as ações".
+
+| Indicador do recorte | Valor | Significado |
+|---|---|---|
+| Negócios na fila | **194** | no recorte atual |
+| Ações para hoje | **86** | prioridade ou requalificação |
+| Para requalificar | **83** | além do ciclo histórico |
+| Receita esperada | **$380k** | chance × valor, não realizada |
+
+**Primeira ação da fila:**
+
+- **Finjob · GTX Plus Pro** (XETF5BVH), de Darcel Schlecht: score **81**, faixa **"Atacar agora"**, chance de **76%** e **$4.166** de receita esperada.
+- **Próxima ação:** agendar reunião de descoberta hoje.
+- **Motivo:** alto potencial ainda não engajado. Cada dia sem contato é um negócio esfriando.
+- **Canal e prazo:** telefone e e-mail, hoje. Cada cartão também abre o objetivo, as etapas e um roteiro de contato.
+
+O botão **"Baixar plano do dia"** exporta a fila de ações para o vendedor trabalhar fora da aplicação.
+
+**Por que é relevante:** responde ao pedido da Head de RevOps, de que o vendedor abra a ferramenta e saiba onde focar. Em vez de só ordenar negócios, a tela diz qual é a próxima ação concreta e separa o que deve ser atacado do que deve ser requalificado.
