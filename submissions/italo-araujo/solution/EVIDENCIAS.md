@@ -1,0 +1,29 @@
+# Evidências da solução em funcionamento
+
+Telas reais da aplicação em produção (https://negociosentregues.app/), com os dados reais do CRM do desafio.
+
+## 1. Consulta ao pipeline em linguagem natural
+
+![Consulta ao pipeline em linguagem natural](./screenshots/01-consulta-linguagem-natural.png)
+
+**Página:** Comercial → Consulta (`negociosentregues.app/consulta`) · **Data:** 13/12/2026
+
+O vendedor ou gestor faz uma pergunta como faria a um analista. No exemplo, a pergunta foi: *"Qual venda deve ser atacada hoje?"*. A base usada foi "Dados reais do CRM".
+
+**O que a resposta mostra:**
+
+- A oportunidade prioritária: **1LY8CAXD**, da vendedora Rosalina Dieter, conta Betasoloin, produto GTK 500.
+- A classificação **"Atacar agora"**, com score **100**, chance de **80%** e receita esperada de **$21.418**.
+- O motivo do score, fator por fator, a partir de uma base de 40 pontos:
+  - Valor do negócio: **+35** (preço de tabela do GTK 500: $26.768)
+  - Histórico da vendedora neste produto: **+13** (converte 72% em GTK 500, contra a média geral de 63%)
+  - Histórico da conta: **+0** (Betasoloin fechou 63% dos negócios anteriores)
+  - Estágio em negociação: **+10** (já houve engajamento com o cliente)
+  - Tempo no pipeline: **+11**
+- Um aviso honesto: os dados vão até o fim de 2017 e não permitem confirmar se a prioridade continua válida hoje. A resposta informa que analisou 60 negócios e pede que o usuário confira os fatores antes de decidir.
+
+**Por que é relevante:** a IA não responde "de cabeça". Cada negócio citado traz os fatores do score, para o vendedor entender e conferir a recomendação. Isso atende ao requisito de explicabilidade do desafio.
+
+Outras perguntas sugeridas na tela: "Quais 5 negócios devo atacar esta semana?", "Qual região tem mais receita esperada?", "Quais negócios do GTK 500 estão parados?" e "Por que o vendedor Darcel Schlecht tem tantos negócios prioritários?".
+
+> Esta funcionalidade aparecia como backlog ("AI Copilot") no planejamento inicial e já está disponível na aplicação.
