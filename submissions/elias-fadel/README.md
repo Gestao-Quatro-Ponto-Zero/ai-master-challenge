@@ -8,7 +8,7 @@
 
 ## Executive Summary
 
-**Eu começaria com um piloto do revisor de respostas em um canal escrito.** Se o cliente já limpou o cache, quem assume o caso deve saber disso antes de pedir outra limpeza. Há **1.449 relatos com sinais de tentativa frustrada em 8.469 tickets**. A espera pelo cliente é quase igual com e sem esse sinal. Faltam as respostas dos atendentes para saber quantas solicitações se repetiram.
+**Eu começaria com um piloto do revisor de respostas em um canal escrito.** Se o cliente já limpou o cache, quem assume o caso deve saber disso antes de pedir outra limpeza. Há **1.449 relatos com sinais de tentativa frustrada em 8.469 tickets**. A proporção de chamados aguardando o cliente é de 34,2% nesse grupo e 34,0% nos demais. Faltam as respostas dos atendentes para saber quantas solicitações se repetiram.
 
 O **Continua** consulta um portal simulado antes de perguntar, transfere a conversa com as evidências e avisa quando o rascunho repete uma tentativa. No primeiro teste com 36 diálogos novos, o motor encaminhou os oito casos críticos e marcou sete como risco. Também encaminhou dez casos a mais que a referência. Eu manteria a decisão final com o atendente até medir erros, minutos ativos e recontatos em operação.
 
